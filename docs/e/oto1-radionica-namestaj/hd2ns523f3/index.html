@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radionica za nameštaj — 30 planova nameštaja od masivnog drveta</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap');
+
+  :root {
+    --dark: #14181C;
+    --gold: #FFC21A;
+    --blue: #5B9BFF;
+    --paper: #F4EFE4;
+    --mid: #2A3240;
+    --light-text: #C8D0DC;
+    --green: #2ECC71;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: #fff;
+    color: var(--dark);
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  @page { size: 210mm 297mm; margin: 0; }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* ===== COVER ===== */
+  .cover {
+    background: var(--dark);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20mm;
+    text-align: center;
+  }
+  .cover-badge {
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 8pt;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 12mm;
+  }
+  .cover-title { font-size: 34pt; font-weight: 900; line-height: 1.1; color: white; margin-bottom: 6mm; }
+  .cover-title span { color: var(--gold); }
+  .cover-subtitle { font-size: 12.5pt; color: var(--light-text); margin-bottom: 14mm; max-width: 130mm; line-height: 1.6; }
+  .cover-stats {
+    display: flex;
+    gap: 7mm;
+    margin-bottom: 14mm;
+  }
+  .stat-box {
+    background: var(--mid);
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    padding: 7px 14px;
+    text-align: center;
+  }
+  .stat-box .num { font-size: 24pt; font-weight: 900; color: var(--gold); display: block; line-height: 1; }
+  .stat-box .lbl { font-size: 7pt; color: var(--light-text); text-transform: uppercase; letter-spacing: 1px; }
+  .cover-border {
+    position: absolute;
+    top: 10mm; left: 10mm; right: 10mm; bottom: 10mm;
+    border: 2px solid rgba(255,194,26,0.25);
+    border-radius: 8px;
+    pointer-events: none;
+  }
+  .cover-footer { position: absolute; bottom: 14mm; font-size: 8pt; color: rgba(200,208,220,0.4); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ===== INTRO ===== */
+  .intro-page { background: var(--paper); padding: 18mm 18mm 14mm; }
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 5mm;
+    margin-bottom: 10mm;
+  }
+  .page-header .brand { font-size: 9pt; font-weight: 800; color: var(--dark); letter-spacing: 1.5px; text-transform: uppercase; }
+  .page-header .doc-title { font-size: 8pt; color: #666; font-style: italic; }
+  .intro-h1 { font-size: 21pt; font-weight: 900; color: var(--dark); margin-bottom: 6mm; line-height: 1.2; }
+  .intro-h1 span { color: var(--gold); }
+  .intro-lead { font-size: 11pt; line-height: 1.65; color: #333; margin-bottom: 7mm; }
+  .intro-box { background: var(--dark); color: white; border-radius: 8px; padding: 7mm 10mm; margin-bottom: 7mm; }
+  .intro-box p { font-size: 10pt; line-height: 1.6; color: var(--light-text); }
+  .intro-box p strong { color: var(--gold); }
+
+  .cats-title { font-size: 10pt; font-weight: 800; color: var(--dark); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5mm; }
+  .cats-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }
+  .cat-box {
+    background: white;
+    border-radius: 8px;
+    padding: 5mm;
+    border-top: 3px solid var(--gold);
+    text-align: center;
+  }
+  .cat-box .cat-num { font-size: 20pt; font-weight: 900; color: var(--gold); display: block; }
+  .cat-box .cat-name { font-size: 9pt; font-weight: 700; color: var(--dark); display: block; margin: 1mm 0; }
+  .cat-box .cat-items { font-size: 7.5pt; color: #666; }
+
+  /* ===== FURNITURE PAGES ===== */
+  .furn-page { background: white; padding: 14mm 16mm; }
+  .furn-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1.5px solid var(--gold);
+    padding-bottom: 3mm;
+    margin-bottom: 7mm;
+  }
+  .furn-header .brand { font-size: 8pt; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dark); }
+  .furn-header .pn { font-size: 8pt; color: #999; }
+  .section-label { font-size: 7.5pt; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); margin-bottom: 5mm; }
+
+  .furn-card {
+    background: var(--paper);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 4.5mm 6mm;
+    margin-bottom: 4.5mm;
+  }
+  .furn-card.alt { border-left-color: var(--blue); }
+  .furn-header-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 3.5mm;
+    margin-bottom: 2.5mm;
+  }
+  .furn-num {
+    background: var(--dark);
+    color: var(--gold);
+    font-weight: 900;
+    font-size: 9.5pt;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .furn-num.alt { background: var(--blue); color: white; }
+  .furn-name { font-size: 11.5pt; font-weight: 800; color: var(--dark); line-height: 1.2; }
+  .furn-name .cat-tag {
+    font-size: 7.5pt;
+    font-weight: 600;
+    color: #888;
+    display: inline-block;
+    margin-left: 3mm;
+    background: rgba(0,0,0,0.06);
+    padding: 1px 6px;
+    border-radius: 8px;
+  }
+  .furn-desc { font-size: 9pt; color: #444; line-height: 1.5; margin-left: 27.5mm; }
+  .furn-specs { display: flex; gap: 3mm; flex-wrap: wrap; margin-top: 2mm; margin-left: 27.5mm; }
+  .spec-pill { font-size: 7.5pt; padding: 2px 7px; border-radius: 10px; font-weight: 700; }
+  .sp-size { background: rgba(255,194,26,0.15); color: #7a5a00; }
+  .sp-diff { background: rgba(91,155,255,0.15); color: #1a4a99; }
+  .sp-time { background: rgba(0,0,0,0.07); color: #444; }
+  .sp-mat { background: rgba(46,204,113,0.12); color: #1a7a44; }
+
+  /* ===== TOOLS PAGE ===== */
+  .tools-page { background: var(--dark); color: white; padding: 16mm 18mm; }
+  .tools-page .page-header .brand { color: white; }
+  .tools-page .page-header { border-bottom-color: rgba(255,194,26,0.4); }
+  .tools-page .page-header .doc-title { color: rgba(200,208,220,0.6); }
+  .tools-h1 { font-size: 20pt; font-weight: 900; color: white; margin-bottom: 2mm; }
+  .tools-h1 span { color: var(--gold); }
+  .tools-lead { font-size: 10pt; color: var(--light-text); margin-bottom: 7mm; line-height: 1.5; }
+  .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-bottom: 7mm; }
+  .tool-block { background: var(--mid); border: 1px solid rgba(255,194,26,0.2); border-radius: 8px; padding: 5mm 6mm; }
+  .tool-block h3 { font-size: 9pt; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3mm; }
+  .tool-block ul { list-style: none; padding: 0; }
+  .tool-block ul li { font-size: 9pt; color: var(--light-text); padding: 1.5mm 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; }
+  .tool-block ul li:last-child { border-bottom: none; }
+  .tool-block ul li span { color: white; font-weight: 600; font-size: 8.5pt; }
+
+  .wood-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }
+  .wood-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 4mm; }
+  .wood-card h4 { font-size: 9.5pt; font-weight: 800; color: white; margin-bottom: 2mm; }
+  .wood-card p { font-size: 8pt; color: var(--light-text); line-height: 1.4; }
+  .wood-card .wood-use { font-size: 7.5pt; color: var(--gold); margin-top: 1.5mm; font-weight: 700; }
+  .tools-section-title { font-size: 10pt; font-weight: 800; color: var(--gold); margin-bottom: 4mm; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ===== CLOSING ===== */
+  .closing-page {
+    background: var(--dark);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20mm;
+    text-align: center;
+  }
+  .closing-icon { font-size: 44pt; margin-bottom: 7mm; }
+  .closing-h1 { font-size: 22pt; font-weight: 900; color: white; margin-bottom: 4mm; line-height: 1.2; }
+  .closing-h1 span { color: var(--gold); }
+  .closing-p { font-size: 10.5pt; color: var(--light-text); max-width: 130mm; line-height: 1.65; margin-bottom: 10mm; }
+  .closing-steps { display: flex; gap: 6mm; margin-bottom: 10mm; }
+  .closing-step { background: var(--mid); border: 2px solid rgba(255,194,26,0.3); border-radius: 10px; padding: 5mm 7mm; text-align: center; max-width: 50mm; }
+  .closing-step .sn { font-size: 18pt; font-weight: 900; color: var(--gold); display: block; margin-bottom: 2mm; }
+  .closing-step p { font-size: 8pt; color: var(--light-text); line-height: 1.4; }
+  .closing-footer { font-size: 7.5pt; color: rgba(200,208,220,0.4); text-transform: uppercase; letter-spacing: 1.5px; }
+  .closing-border { position: absolute; top: 10mm; left: 10mm; right: 10mm; bottom: 10mm; border: 2px solid rgba(255,194,26,0.2); border-radius: 8px; pointer-events: none; }
+
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: COVER -->
+<div class="page cover">
+  <div class="cover-border"></div>
+  <div class="cover-badge">Majstor Naprava — Serija o nameštaju</div>
+  <h1 class="cover-title">Radionica<br><span>za nameštaj</span></h1>
+  <p class="cover-subtitle">30 kompletnih planova nameštaja od masivnog drveta — od jednostavnih polica do složenih ormara i stolova</p>
+  <div class="cover-stats">
+    <div class="stat-box"><span class="num">30</span><span class="lbl">Planova nameštaja</span></div>
+    <div class="stat-box"><span class="num">6</span><span class="lbl">Kategorija</span></div>
+    <div class="stat-box"><span class="num">3</span><span class="lbl">Nivoa težine</span></div>
+  </div>
+  <p class="cover-footer">Majstor Naprava · Serija o nameštaju · 2026</p>
+</div>
+
+<!-- PAGE 2: INTRO + CATEGORIES -->
+<div class="page intro-page">
+  <div class="page-header">
+    <span class="brand">Majstor Naprava</span>
+    <span class="doc-title">Radionica za nameštaj — 30 planova</span>
+  </div>
+  <h1 class="intro-h1">Napravi svoj <span>sopstveni nameštaj</span></h1>
+  <p class="intro-lead">Ovaj zbornik sadrži 30 praktičnih planova nameštaja pogodnih za radionicu sa osnovnom opremom. Svaki plan je pripremljen za izradu od masivnog drveta ili kvalitetne šperploče — nikakvih laminiranih iverica.</p>
+  <div class="intro-box">
+    <p>Svi planovi su osmišljeni tako da se mogu izraditi <strong>uz naprave iz osnovnog seta Majstor Naprava</strong>. Ne radi se o crtežima za CNC ili industrijske mašine — radi se o <strong>stvarnim planovima za kućnu radionicu</strong>, proverenim u praksi.</p>
+  </div>
+  <p class="cats-title">6 kategorija — 30 projekata</p>
+  <div class="cats-grid">
+    <div class="cat-box">
+      <span class="cat-num">5</span>
+      <span class="cat-name">Police i odlaganje</span>
+      <span class="cat-items">planovi 1–5</span>
+    </div>
+    <div class="cat-box">
+      <span class="cat-num">5</span>
+      <span class="cat-name">Stolovi i pisaći stolovi</span>
+      <span class="cat-items">planovi 6–10</span>
+    </div>
+    <div class="cat-box">
+      <span class="cat-num">5</span>
+      <span class="cat-name">Stolice i klupe</span>
+      <span class="cat-items">planovi 11–15</span>
+    </div>
+    <div class="cat-box">
+      <span class="cat-num">5</span>
+      <span class="cat-name">Ormari i komode</span>
+      <span class="cat-items">planovi 16–20</span>
+    </div>
+    <div class="cat-box">
+      <span class="cat-num">5</span>
+      <span class="cat-name">Dečiji nameštaj</span>
+      <span class="cat-items">planovi 21–25</span>
+    </div>
+    <div class="cat-box">
+      <span class="cat-num">5</span>
+      <span class="cat-name">Dodaci i dekoracije</span>
+      <span class="cat-items">planovi 26–30</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3: Plans 1–5 (Police) -->
+<div class="page furn-page">
+  <div class="furn-header">
+    <span class="brand">Majstor Naprava</span>
+    <span class="pn">strana 3</span>
+  </div>
+  <p class="section-label">Kategorija A — Police i odlaganje (planovi 1–5)</p>
+
+  <div class="furn-card">
+    <div class="furn-header-row">
+      <span class="furn-num">1</span>
+      <div class="furn-name">Plutajuća zidna polica <span class="cat-tag">Polica</span></div>
+    </div>
+    <p class="furn-desc">Jednostavna plutajuća polica 80×25 cm bez vidljivih zavrtnjeva. Sistem sidrenja od čelične šipke Ø10 mm, drvena ploča od masivne bukve debljine 25 mm. Nosivost 20 kg. Pogodna za dnevnu sobu, hodnik ili kuhinju.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">80 × 25 × 25 cm</span>
+      <span class="spec-pill sp-diff">Početnik</span>
+      <span class="spec-pill sp-time">3–4 h</span>
+      <span class="spec-pill sp-mat">Bukva / Hrast</span>
+    </div>
+  </div>
+
+  <div class="furn-card alt">
+    <div class="furn-header-row">
+      <span class="furn-num alt">2</span>
+      <div class="furn-name">Ugaona polica <span class="cat-tag">Polica</span></div>
+    </div>
+    <p class="furn-desc">Trouglasta ugaona polica 40×40 cm za iskorišćavanje ugaonog prostora. Skriveni nosač od čeličnog lima, ploča od javorove šperploče 18 mm. Nosivost 10 kg. Pogodna za kupatilo, dečiju sobu ili kuhinju.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">40 × 40 × 20 cm</span>
+      <span class="spec-pill sp-diff">Početnik</span>
+      <span class="spec-pill sp-time">2–3 h</span>
+      <span class="spec-pill sp-mat">Šperploča / Javor</span>
+    </div>
+  </div>
+
+  <div class="furn-card">
+    <div class="furn-header-row">
+      <span class="furn-num">3</span>
+      <div class="furn-name">Samostojeći regal (5 polica) <span class="cat-tag">Regal</span></div>
+    </div>
+    <p class="furn-desc">Klasičan samostojeći regal visine 180 cm, 5 polica, širine 80 cm. Bokovi od masivne smrče 20 mm, zadnja ploča od šperploče 6 mm. Podesive police na moždanicima. Nosivost svake police 15 kg.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">80 × 30 × 180 cm</span>
+      <span class="spec-pill sp-diff">Srednje napredan</span>
+      <span class="spec-pill sp-time">8–10 h</span>
+      <span class="spec-pill sp-mat">Smrča / Bor</span>
+    </div>
+  </div>
+
+  <div class="furn-card alt">
+    <div class="furn-header-row">
+      <span class="furn-num alt">4</span>
+      <div class="furn-name">Cipelarnik sa klupom <span class="cat-tag">Odlaganje</span></div>
+    </div>
+    <p class="furn-desc">Kombinovani cipelarnik — klupa na vrhu (visina sedišta 45 cm), prostor za odlaganje 8 pari obuće dole. Korpus od bora, sedište od hrastovog masiva 25 mm, vratanca sa magnetnom bravicom. Kompletan plan uključujući crtež spojeva.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">100 × 35 × 45 cm</span>
+      <span class="spec-pill sp-diff">Srednje napredan</span>
+      <span class="spec-pill sp-time">10–12 h</span>
+      <span class="spec-pill sp-mat">Hrast + Bor</span>
+    </div>
+  </div>
+
+  <div class="furn-card">
+    <div class="furn-header-row">
+      <span class="furn-num">5</span>
+      <div class="furn-name">Skriveni prostor ispod stepenica <span class="cat-tag">Odlaganje</span></div>
+    </div>
+    <p class="furn-desc">Sistem fioka i modula za odlaganje ispod stepeništa sa skrivenim šarkama. Modularno rešenje prilagodljivo bilo kojoj širini stepeništa (min. 60 cm). Prednje ploče od masivnog drveta ili MDF-a za lakiranje.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">Modularno</span>
+      <span class="spec-pill sp-diff">Napredan</span>
+      <span class="spec-pill sp-time">15–20 h</span>
+      <span class="spec-pill sp-mat">MDF + Masiv</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4: Plans 6–10 (Stolovi) -->
+<div class="page furn-page">
+  <div class="furn-header">
+    <span class="brand">Majstor Naprava</span>
+    <span class="pn">strana 4</span>
+  </div>
+  <p class="section-label">Kategorija B — Stolovi i pisaći stolovi (planovi 6–10)</p>
+
+  <div class="furn-card">
+    <div class="furn-header-row">
+      <span class="furn-num">6</span>
+      <div class="furn-name">Trpezarijski sto za 4–6 osoba <span class="cat-tag">Sto</span></div>
+    </div>
+    <p class="furn-desc">Klasičan trpezarijski sto 160×80 cm od masivnog hrasta, noge 70×70 mm, spojevi čepom (mortise &amp; tenon). Ploča sastavljena od 3–4 daske, unutrašnje ojačanje za stabilnost. Kompletan plan sa merama i redosled operacija.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">160 × 80 × 76 cm</span>
+      <span class="spec-pill sp-diff">Napredan</span>
+      <span class="spec-pill sp-time">20–25 h</span>
+      <span class="spec-pill sp-mat">Hrast masiv</span>
+    </div>
+  </div>
+
+  <div class="furn-card alt">
+    <div class="furn-header-row">
+      <span class="furn-num alt">7</span>
+      <div class="furn-name">Klub sto (niski) <span class="cat-tag">Sto</span></div>
+    </div>
+    <p class="furn-desc">Niski stočić 100×60 cm, visine 40 cm, sa policom ispod. Ram od hrastovih lamela, ploča od šperploče sa furnirom. Klinasti spojevi za noge, nijedan zavrtanj nije vidljiv spolja. Pogodan za dnevnu sobu.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">100 × 60 × 40 cm</span>
+      <span class="spec-pill sp-diff">Srednje napredan</span>
+      <span class="spec-pill sp-time">12–15 h</span>
+      <span class="spec-pill sp-mat">Hrast + Šperploča</span>
+    </div>
+  </div>
+
+  <div class="furn-card">
+    <div class="furn-header-row">
+      <span class="furn-num">8</span>
+      <div class="furn-name">Pisaći sto sa pregradama <span class="cat-tag">Sto</span></div>
+    </div>
+    <p class="furn-desc">Pisaći sto 140×70 cm visine 76 cm. 3 fioke sa desne strane, otvor za kablove u ploči, polica za odlaganje ispod. Noge od masivne bukve 60×60 mm, ploča od šperploče 25 mm + furnir. Ergonomski dizajn za kućnu kancelariju.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">140 × 70 × 76 cm</span>
+      <span class="spec-pill sp-diff">Napredan</span>
+      <span class="spec-pill sp-time">18–22 h</span>
+      <span class="spec-pill sp-mat">Bukva + Šperploča</span>
+    </div>
+  </div>
+
+  <div class="furn-card alt">
+    <div class="furn-header-row">
+      <span class="furn-num alt">9</span>
+      <div class="furn-name">Preklopni zidni sto <span class="cat-tag">Sto</span></div>
+    </div>
+    <p class="furn-desc">Preklopna radna ploča 80×50 cm pričvršćena za zid na skrivenim šarkama. U sklopljenom stanju zauzima 5 cm. Čelični mehanizam za oslonac, drvena ploča od bukve 25 mm. Idealan za male stanove i balkone.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">80 × 50 × 76 cm</span>
+      <span class="spec-pill sp-diff">Srednje napredan</span>
+      <span class="spec-pill sp-time">6–8 h</span>
+      <span class="spec-pill sp-mat">Bukva masiv</span>
+    </div>
+  </div>
+
+  <div class="furn-card">
+    <div class="furn-header-row">
+      <span class="furn-num">10</span>
+      <div class="furn-name">Kuhinjski radni sto (butcher block) <span class="cat-tag">Sto</span></div>
+    </div>
+    <p class="furn-desc">Masivni kuhinjski radni blok 120×60 cm, ploča 60 mm od lepljenih hrastovih dasaka okrenutih na bok (end-grain). Četiri noge 90×90 mm, polica od nerđajuće rešetke ispod. Tretirano mineralnim uljem.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">120 × 60 × 90 cm</span>
+      <span class="spec-pill sp-diff">Napredan</span>
+      <span class="spec-pill sp-time">25–30 h</span>
+      <span class="spec-pill sp-mat">Hrast end-grain</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5: Plans 11–15 (Stolice) -->
+<div class="page furn-page">
+  <div class="furn-header">
+    <span class="brand">Majstor Naprava</span>
+    <span class="pn">strana 5</span>
+  </div>
+  <p class="section-label">Kategorija C — Stolice i klupe (planovi 11–15)</p>
+
+  <div class="furn-card">
+    <div class="furn-header-row">
+      <span class="furn-num">11</span>
+      <div class="furn-name">Trpezarijska stolica (Shaker stil) <span class="cat-tag">Stolica</span></div>
+    </div>
+    <p class="furn-desc">Klasična drvena trpezarijska stolica visine sedišta 46 cm, Shaker stil. Noge od masivnog javora, tapacirano sedište sa skidivim jastukom. Spojevi čepom za ram, klinovima učvršćene noge za čvrstinu. Kompletni šabloni za ugaone spojeve.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">45 × 48 × 90 cm</span>
+      <span class="spec-pill sp-diff">Napredan</span>
+      <span class="spec-pill sp-time">15–18 h</span>
+      <span class="spec-pill sp-mat">Javor masiv</span>
+    </div>
+  </div>
+
+  <div class="furn-card alt">
+    <div class="furn-header-row">
+      <span class="furn-num alt">12</span>
+      <div class="furn-name">Baštenska klupa (trosed) <span class="cat-tag">Klupa</span></div>
+    </div>
+    <p class="furn-desc">Spoljna klupa dužine 150 cm od tikovine ili ariša otpornog na vremenske uslove. Sedište od tri daske 45×20 mm, metalni spojevi za trajnost. Tretirano tikovim uljem. Opterećenje do 300 kg. Plan uključuje crtež ukotvljenja u zemlju.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">150 × 55 × 45 cm</span>
+      <span class="spec-pill sp-diff">Srednje napredan</span>
+      <span class="spec-pill sp-time">8–10 h</span>
+      <span class="spec-pill sp-mat">Tik / Ariš</span>
+    </div>
+  </div>
+
+  <div class="furn-card">
+    <div class="furn-header-row">
+      <span class="furn-num">13</span>
+      <div class="furn-name">Stolica za ljuljanje <span class="cat-tag">Fotelja</span></div>
+    </div>
+    <p class="furn-desc">Ergonomska stolica za ljuljanje sa ljuljajućim lukovima od bukovog masiva. Sedište i naslon od savijenih lamela, naslon od okruglih prečki Ø22 mm. Napredan projekat sa kompletnim šablonima za savijene delove.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">70 × 90 × 110 cm</span>
+      <span class="spec-pill sp-diff">Napredan</span>
+      <span class="spec-pill sp-time">25–30 h</span>
+      <span class="spec-pill sp-mat">Bukva masiv</span>
+    </div>
+  </div>
+
+  <div class="furn-card alt">
+    <div class="furn-header-row">
+      <span class="furn-num alt">14</span>
+      <div class="furn-name">Tabure (sklopivi) <span class="cat-tag">Tabure</span></div>
+    </div>
+    <p class="furn-desc">Sklopivi tabure visine 45 cm od hrastovog drveta. Mehanizam sklapanja sa čeličnom osovinom, sedište od jednog komada masiva 25 mm. Debljina u sklopljenom stanju 5 cm. Idealan za male stanove, kampovanje ili kao dodatno mesto za sedenje.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">38 × 38 × 45 cm</span>
+      <span class="spec-pill sp-diff">Srednje napredan</span>
+      <span class="spec-pill sp-time">6–8 h</span>
+      <span class="spec-pill sp-mat">Hrast masiv</span>
+    </div>
+  </div>
+
+  <div class="furn-card">
+    <div class="furn-header-row">
+      <span class="furn-num">15</span>
+      <div class="furn-name">Klupa sa prostorom za odlaganje <span class="cat-tag">Klupa</span></div>
+    </div>
+    <p class="furn-desc">Unutrašnja klupa sa poklopcem kao sedištem i prostorom za odlaganje unutra (dubina 30 cm). Dužina 120 cm, visina 45 cm. Korpus od bora, sedište od hrastovog masiva, šarke od nerđajućeg čelika. Pogodna uz trpezarijski sto.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">120 × 40 × 45 cm</span>
+      <span class="spec-pill sp-diff">Srednje napredan</span>
+      <span class="spec-pill sp-time">10–12 h</span>
+      <span class="spec-pill sp-mat">Hrast + Bor</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 6: Plans 16–20 (Ormari) -->
+<div class="page furn-page">
+  <div class="furn-header">
+    <span class="brand">Majstor Naprava</span>
+    <span class="pn">strana 6</span>
+  </div>
+  <p class="section-label">Kategorija D — Ormari i komode (planovi 16–20)</p>
+
+  <div class="furn-card">
+    <div class="furn-header-row">
+      <span class="furn-num">16</span>
+      <div class="furn-name">Komoda (5 fioka) <span class="cat-tag">Komoda</span></div>
+    </div>
+    <p class="furn-desc">Klasična komoda širine 90 cm, 5 fioka različitih visina, ukupna visina 95 cm. Korpus od bukove šperploče 18 mm, fioke od masivnog bora, metalni sistemi klizača. Čela fioka od hrastovog masiva za elegantan izgled.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">90 × 45 × 95 cm</span>
+      <span class="spec-pill sp-diff">Napredan</span>
+      <span class="spec-pill sp-time">20–25 h</span>
+      <span class="spec-pill sp-mat">Bukva + Hrast + Šperploča</span>
+    </div>
+  </div>
+
+  <div class="furn-card alt">
+    <div class="furn-header-row">
+      <span class="furn-num alt">17</span>
+      <div class="furn-name">Noćni stočić <span class="cat-tag">Stočić</span></div>
+    </div>
+    <p class="furn-desc">Noćni stočić visine 55 cm, jedna fioka i otvorena polica. Noge od masivne bukve u okruglom izvođenju Ø35 mm, korpus od šperploče sa furnirom. Zaštićen otvor za kablove pozadi. Kompletan plan za par (simetrično izvođenje).</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">45 × 40 × 55 cm</span>
+      <span class="spec-pill sp-diff">Srednje napredan</span>
+      <span class="spec-pill sp-time">8–10 h</span>
+      <span class="spec-pill sp-mat">Bukva + Šperploča</span>
+    </div>
+  </div>
+
+  <div class="furn-card">
+    <div class="furn-header-row">
+      <span class="furn-num">18</span>
+      <div class="furn-name">TV komoda / sideboard <span class="cat-tag">Sideboard</span></div>
+    </div>
+    <p class="furn-desc">Niska TV komoda širine 150 cm i visine 40 cm sa tri odeljka za odlaganje. Vratanca od masivnog drveta sa glodanim žlebom, otvoren središnji odeljak. Upravljanje kablovima ugrađeno u zadnju ploču. Skandinavski/Shaker stil.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">150 × 45 × 40 cm</span>
+      <span class="spec-pill sp-diff">Napredan</span>
+      <span class="spec-pill sp-time">18–22 h</span>
+      <span class="spec-pill sp-mat">Hrast / Jasen masiv</span>
+    </div>
+  </div>
+
+  <div class="furn-card alt">
+    <div class="furn-header-row">
+      <span class="furn-num alt">19</span>
+      <div class="furn-name">Kupatilski ormarić <span class="cat-tag">Ormarić</span></div>
+    </div>
+    <p class="furn-desc">Zidni kupatilski ormarić 60×20×70 cm od vodootporne šperploče (BS-1088). Ogledalo na vratima, 2 police unutra, lajsna za dodatke. Svi spojevi zaptiveni silikonom, šarke od nerđajućeg čelika. Pogodan za vlažne prostorije.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">60 × 20 × 70 cm</span>
+      <span class="spec-pill sp-diff">Srednje napredan</span>
+      <span class="spec-pill sp-time">8–10 h</span>
+      <span class="spec-pill sp-mat">BS-1088 šperploča</span>
+    </div>
+  </div>
+
+  <div class="furn-card">
+    <div class="furn-header-row">
+      <span class="furn-num">20</span>
+      <div class="furn-name">Samostojeći plakar (2 krila) <span class="cat-tag">Plakar</span></div>
+    </div>
+    <p class="furn-desc">Dvokrilni plakar 100×60×200 cm. Leva strana: šipka za vešanje + polica. Desna strana: 4 police i 2 fioke. Korpus od borove šperploče 18 mm, vrata od masivne bukve. Ugrađeno LED osvetljenje unutra. Plan uključuje ankerisanje.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">100 × 60 × 200 cm</span>
+      <span class="spec-pill sp-diff">Napredan</span>
+      <span class="spec-pill sp-time">30–40 h</span>
+      <span class="spec-pill sp-mat">Bukva + Bor šperploča</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 7: Plans 21–25 (Dečiji) -->
+<div class="page furn-page">
+  <div class="furn-header">
+    <span class="brand">Majstor Naprava</span>
+    <span class="pn">strana 7</span>
+  </div>
+  <p class="section-label">Kategorija E — Dečiji nameštaj (planovi 21–25)</p>
+
+  <div class="furn-card">
+    <div class="furn-header-row">
+      <span class="furn-num">21</span>
+      <div class="furn-name">Dečiji krevet (na razvlačenje) <span class="cat-tag">Krevet</span></div>
+    </div>
+    <p class="furn-desc">Dečiji krevet 90×200 cm od masivnog bora. Razvlači se do veličine 120×200 cm. Niska ograda kao sigurnosni element, podesiva podnica. Bez oštrih ivica, spojevi moždanicima i zavrtnjima. Može se sertifikovati prema EN 747.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">90/120 × 200 cm</span>
+      <span class="spec-pill sp-diff">Napredan</span>
+      <span class="spec-pill sp-time">15–20 h</span>
+      <span class="spec-pill sp-mat">Bor masiv</span>
+    </div>
+  </div>
+
+  <div class="furn-card alt">
+    <div class="furn-header-row">
+      <span class="furn-num alt">22</span>
+      <div class="furn-name">Dečija kuhinja za igru <span class="cat-tag">Igračka</span></div>
+    </div>
+    <p class="furn-desc">Dečija kuhinja za igru visine 90 cm za decu od 2 do 7 godina. Sudopera, rerna, ploča za kuvanje (MDF imitacija), police. Bez metala, bez oštrih uglova, lakovi bezbedni za decu (EU 2009/48/EC). Kompletan plan sa varijantama boja.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">60 × 30 × 90 cm</span>
+      <span class="spec-pill sp-diff">Srednje napredan</span>
+      <span class="spec-pill sp-time">10–12 h</span>
+      <span class="spec-pill sp-mat">Bor + MDF</span>
+    </div>
+  </div>
+
+  <div class="furn-card">
+    <div class="furn-header-row">
+      <span class="furn-num">23</span>
+      <div class="furn-name">Dečiji pisaći sto sa policom <span class="cat-tag">Sto</span></div>
+    </div>
+    <p class="furn-desc">Ergonomski pisaći sto za decu visine 60 cm (podesiv 55–70 cm). Nagibna ploča za čitanje, nagib 15°, polica za knjige. Noge od masivne bukve, ploča od MDF-a sa laminatnom površinom. Zaobljeni sigurnosni uglovi.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">80 × 55 × 60–70 cm</span>
+      <span class="spec-pill sp-diff">Srednje napredan</span>
+      <span class="spec-pill sp-time">10–12 h</span>
+      <span class="spec-pill sp-mat">Bukva + MDF</span>
+    </div>
+  </div>
+
+  <div class="furn-card alt">
+    <div class="furn-header-row">
+      <span class="furn-num alt">24</span>
+      <div class="furn-name">Viseća ljuljaška za stan <span class="cat-tag">Ljuljaška</span></div>
+    </div>
+    <p class="furn-desc">Drvena viseća ljuljaška 60×20 cm od hrastovog masiva. Uže od prirodnog pamuka Ø12 mm, nosivost 100 kg. Kompletan plan za plafonsko ukotvljenje u beton ili gredu. Potvrda nosivosti proizlazi iz statičkog proračuna.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">60 × 20 × 2,5 cm</span>
+      <span class="spec-pill sp-diff">Početnik</span>
+      <span class="spec-pill sp-time">2–3 h</span>
+      <span class="spec-pill sp-mat">Hrast masiv</span>
+    </div>
+  </div>
+
+  <div class="furn-card">
+    <div class="furn-header-row">
+      <span class="furn-num">25</span>
+      <div class="furn-name">Dvostrana tabla za crtanje <span class="cat-tag">Dekor</span></div>
+    </div>
+    <p class="furn-desc">Dvostrana dečija tabla na točkićima — kredna ploča A na jednoj strani, drveni ram za papir na drugoj. Drveni ram od bukve, točkići sa kočnicom, visina 100 cm. Tabla se može skinuti i okačiti na zid.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">60 × 90 × 100 cm</span>
+      <span class="spec-pill sp-diff">Srednje napredan</span>
+      <span class="spec-pill sp-time">6–8 h</span>
+      <span class="spec-pill sp-mat">Bukva + MDF</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 8: Plans 26–30 (Dodaci) -->
+<div class="page furn-page">
+  <div class="furn-header">
+    <span class="brand">Majstor Naprava</span>
+    <span class="pn">strana 8</span>
+  </div>
+  <p class="section-label">Kategorija F — Dodaci i dekoracije (planovi 26–30)</p>
+
+  <div class="furn-card">
+    <div class="furn-header-row">
+      <span class="furn-num">26</span>
+      <div class="furn-name">Ogledalo u drvenom ramu <span class="cat-tag">Dekor</span></div>
+    </div>
+    <p class="furn-desc">Zidno ogledalo 60×80 cm u masivnom drvenom ramu širine 50 mm. Spojevi lastin rep u uglovima, skriveni sistem za kačenje. Pogodno za hrast, orah ili javor. Kompletan plan za ram bez direktnog lepljenja uglova.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">60 × 80 cm (spoljno)</span>
+      <span class="spec-pill sp-diff">Srednje napredan</span>
+      <span class="spec-pill sp-time">6–8 h</span>
+      <span class="spec-pill sp-mat">Hrast / Orah</span>
+    </div>
+  </div>
+
+  <div class="furn-card alt">
+    <div class="furn-header-row">
+      <span class="furn-num alt">27</span>
+      <div class="furn-name">Velika daska za sečenje (end-grain) <span class="cat-tag">Kuhinja</span></div>
+    </div>
+    <p class="furn-desc">Kuhinjska daska za sečenje 50×35 cm, debljine 40 mm od lepljenih hrastovih dasaka okrenutih na bok (end-grain uzorak). Uzorak šahovnice ili prirodnog drveta. Protivklizne nožice, žleb za sok, žleb za palac.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">50 × 35 × 4 cm</span>
+      <span class="spec-pill sp-diff">Srednje napredan</span>
+      <span class="spec-pill sp-time">5–7 h</span>
+      <span class="spec-pill sp-mat">Hrast end-grain</span>
+    </div>
+  </div>
+
+  <div class="furn-card">
+    <div class="furn-header-row">
+      <span class="furn-num">28</span>
+      <div class="furn-name">Stalak za noževe sa blokom <span class="cat-tag">Kuhinja</span></div>
+    </div>
+    <p class="furn-desc">Magnetni stalak za noževe od hrastovog masiva — blok sa integrisanim neodijumskim magnetima (N52). Kapacitet 8–10 noževa, visina 25 cm. Magneti zaliveni u žlebovima, prednja površina glatka. Varijanta sa držačem za escajg dole.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">25 × 10 × 25 cm</span>
+      <span class="spec-pill sp-diff">Početnik</span>
+      <span class="spec-pill sp-time">3–4 h</span>
+      <span class="spec-pill sp-mat">Hrast masiv + Magneti</span>
+    </div>
+  </div>
+
+  <div class="furn-card alt">
+    <div class="furn-header-row">
+      <span class="furn-num alt">29</span>
+      <div class="furn-name">Čiviluk za hodnik <span class="cat-tag">Dekor</span></div>
+    </div>
+    <p class="furn-desc">Zidni čiviluk 100×25 cm od tri hrastove lamele sa prirodnim kvrgama. 5–7 čeličnih kukica sa drvenom glavom, poprečna polica od 20 cm gore. Industrial/Natural stil. Skriveni sistem za kačenje na zid nosivosti 50 kg.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">100 × 25 × 25 cm</span>
+      <span class="spec-pill sp-diff">Početnik</span>
+      <span class="spec-pill sp-time">3–4 h</span>
+      <span class="spec-pill sp-mat">Hrast masiv</span>
+    </div>
+  </div>
+
+  <div class="furn-card">
+    <div class="furn-header-row">
+      <span class="furn-num">30</span>
+      <div class="furn-name">Baštenski povišeni ram za leje <span class="cat-tag">Bašta</span></div>
+    </div>
+    <p class="furn-desc">Elevated garden bed — povišeni ram za leje 120×60 cm, visine 40 cm. Letve od ariša ili tika 45×90 mm, ugaoni stubići 90×90 mm, čelični ugaonici za čvrstinu. Unutrašnjost obložena folijom. Bez tretmana — drvo prirodno stari.</p>
+    <div class="furn-specs">
+      <span class="spec-pill sp-size">120 × 60 × 40 cm</span>
+      <span class="spec-pill sp-diff">Početnik</span>
+      <span class="spec-pill sp-time">4–5 h</span>
+      <span class="spec-pill sp-mat">Ariš / Tik</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 9: TOOLS + MATERIALS -->
+<div class="page tools-page">
+  <div class="page-header">
+    <span class="brand">Majstor Naprava</span>
+    <span class="doc-title">Radionica za nameštaj — Alati i materijali</span>
+  </div>
+  <h2 class="tools-h1">Alati i <span>drvo za nameštaj</span></h2>
+  <p class="tools-lead">Pregled osnovne opreme za sve projekte u ovom zborniku. Nije neophodno imati sve odjednom — kreni sa projektima kategorije Početnik i alat dopunjavaj postepeno.</p>
+
+  <div class="tools-grid">
+    <div class="tool-block">
+      <h3>Osnovne mašine (neophodne)</h3>
+      <ul>
+        <li>Ručna kružna testera <span>+ vođica</span></li>
+        <li>Ručna glodalica <span>min. 1.200 W</span></li>
+        <li>Tračna brusilica <span>75 × 533 mm</span></li>
+        <li>Ručna bušilica + bitovi <span>glava 13 mm</span></li>
+        <li>Radni sto <span>min. 150 × 60 cm</span></li>
+      </ul>
+    </div>
+    <div class="tool-block">
+      <h3>Preporučene mašine</h3>
+      <ul>
+        <li>Stona kružna testera <span>Ø 250–315 mm</span></li>
+        <li>Donja glodalica (router table) <span>Opciono</span></li>
+        <li>Debljača <span>Za masiv</span></li>
+        <li>Električno rende <span>min. 82 mm</span></li>
+        <li>Oscilatorna brusilica (delta) <span>Za detalje</span></li>
+      </ul>
+    </div>
+    <div class="tool-block">
+      <h3>Ručni alati (neophodni)</h3>
+      <ul>
+        <li>Kombinovani ugaonik <span>300 mm</span></li>
+        <li>Metar, metalni lenjir <span>1 m</span></li>
+        <li>Dleta <span>Set 6–32 mm</span></li>
+        <li>Ručno rende (br. 4 ili 5) <span>Stanley/Lie-Nielsen</span></li>
+        <li>Stolarske stege <span>Min. 6–8 kom.</span></li>
+      </ul>
+    </div>
+    <div class="tool-block">
+      <h3>Spojni i završni materijal</h3>
+      <ul>
+        <li>PVA lepak za drvo <span>min. 500 ml</span></li>
+        <li>Drveni moždanici <span>8 × 30 mm, 10 × 40 mm</span></li>
+        <li>Stolarski zavrtnji <span>4 × 40, 5 × 50 mm</span></li>
+        <li>Tvrdi vosak ili ulje <span>Za površinu</span></li>
+        <li>Brusni papir <span>P80 → P180 → P240</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="tools-section-title">Vrste drveta — poređenje za nameštaj</p>
+  <div class="wood-grid">
+    <div class="wood-card"><h4>Hrast</h4><p>Tvrdo, izdržljivo, lep crtež. Dobro se obrađuje, prima lakove i ulja.</p><span class="wood-use">Stolovi, ormari, podovi</span></div>
+    <div class="wood-card"><h4>Bukva</h4><p>Ujednačena struktura, veoma tvrda. Idealna za naprave i funkcionalne komade.</p><span class="wood-use">Stolice, stočići, ormarići</span></div>
+    <div class="wood-card"><h4>Bor</h4><p>Meko, cenovno pristupačno. Pogodno za početnike. Dobro prima lazure.</p><span class="wood-use">Police, dečiji nameštaj</span></div>
+    <div class="wood-card"><h4>Ariš</h4><p>Otporan na vlagu i UV zračenje. Pogodan za eksterijer bez tretmana površine.</p><span class="wood-use">Baštenski nameštaj</span></div>
+    <div class="wood-card"><h4>Javor</h4><p>Veoma tvrd, svetao, minimalan crtež. Glatka površina za radne površine za sečenje.</p><span class="wood-use">Kuhinja, daske za sečenje</span></div>
+    <div class="wood-card"><h4>Šperploča (BB/B)</h4><p>Stabilna, bez pomeranja. Idealna za korpuse, fioke i zadnje ploče.</p><span class="wood-use">Ormari, korpusi, dna</span></div>
+  </div>
+</div>
+
+<!-- PAGE 10: CLOSING -->
+<div class="page closing-page">
+  <div class="closing-border"></div>
+  <div class="closing-icon">🪵</div>
+  <h2 class="closing-h1">30 projekata — <span>tvoja radionica govori</span></h2>
+  <p class="closing-p">Nameštaj iz sopstvene radionice ima vrednost koju fabrika ne može da postigne. Svaki projekat koji završiš dodaje znanje i samopouzdanje. Počni sa prvim — svaki sledeći biće lakši.</p>
+  <div class="closing-steps">
+    <div class="closing-step">
+      <span class="sn">1</span>
+      <p>Izaberi projekat prema dostupnim alatima i materijalima</p>
+    </div>
+    <div class="closing-step">
+      <span class="sn">2</span>
+      <p>Pripremi naprave prema kategoriji projekta</p>
+    </div>
+    <div class="closing-step">
+      <span class="sn">3</span>
+      <p>Napravi probne spojeve na otpadnom drvetu pre serije</p>
+    </div>
+  </div>
+  <p class="closing-footer">Majstor Naprava · Serija o nameštaju</p>
+</div>
+
+</body>
+</html>

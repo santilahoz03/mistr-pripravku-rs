@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kalkulator rezanja — Majstor Naprava</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope',system-ui,sans-serif;background:#14181c;color:#c8d0dc;min-height:100vh}
+.hero{background:#14181c;padding:28px 20px 20px;text-align:center;border-bottom:1px solid #2a3240}
+.badge{display:inline-block;background:rgba(255,194,26,.15);border:1px solid rgba(255,194,26,.4);color:#ffc21a;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 16px;border-radius:20px;margin-bottom:12px}
+.hero h1{font-size:clamp(18px,4vw,26px);font-weight:800;color:#fff;margin-bottom:6px}
+.hero p{font-size:12px;color:rgba(255,255,255,.55);max-width:420px;margin:0 auto}
+.main{max-width:680px;margin:0 auto;padding:24px 16px 60px}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:.04em;cursor:pointer;border:1.5px solid #2a3240;background:#1e2730;color:#8a9ab0;transition:all .15s}
+.tab.active{background:#ffc21a;color:#1a1400;border-color:#ffc21a}
+
+/* Cards */
+.card{background:#1e2730;border-radius:14px;padding:20px;margin-bottom:14px;border:1.5px solid #2a3240}
+.card-title{font-size:13px;font-weight:800;color:#fff;margin-bottom:16px;text-transform:uppercase;letter-spacing:.06em}
+
+/* Form elements */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11px;font-weight:700;color:#ffc21a;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.field input,.field select{width:100%;background:#14181c;border:1.5px solid #2a3240;border-radius:8px;padding:10px 14px;font-size:14px;color:#fff;font-family:inherit;outline:none;transition:border-color .15s}
+.field input:focus,.field select:focus{border-color:#ffc21a}
+.field select option{background:#14181c}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+
+/* Buttons */
+.btn-calc{width:100%;background:#ffc21a;color:#1a1400;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;letter-spacing:.02em;transition:background .15s;margin-top:4px}
+.btn-calc:hover{background:#e0ab00}
+.btn-add{background:transparent;border:1.5px solid #ffc21a;color:#ffc21a;border-radius:8px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.btn-add:hover{background:#ffc21a;color:#1a1400}
+.btn-rm{background:transparent;border:none;color:#ff6b6b;cursor:pointer;font-size:14px;padding:4px 8px}
+
+/* Results */
+.result{background:#14181c;border-radius:10px;padding:16px;margin-top:14px;border:1.5px solid #2a3240;display:none}
+.result.show{display:block}
+.result-title{font-size:11px;font-weight:700;color:#ffc21a;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #2a3240}
+.stat-row:last-child{border:none}
+.stat-label{font-size:12px;color:#8a9ab0}
+.stat-value{font-size:14px;font-weight:700;color:#fff}
+.stat-value.gold{color:#ffc21a}
+.stat-value.red{color:#ff8585}
+.waste-bar{height:8px;background:#2a3240;border-radius:4px;margin-top:10px;overflow:hidden}
+.waste-fill{height:100%;background:#ffc21a;border-radius:4px;transition:width .4s}
+.cut-list{margin-top:12px}
+.cut-item{display:flex;align-items:center;gap:10px;padding:6px 10px;background:#1e2730;border-radius:6px;margin-bottom:6px;font-size:12px}
+.cut-num{background:#ffc21a;color:#1a1400;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10px;flex-shrink:0}
+.cut-label{color:#c8d0dc;flex:1}
+.cut-mm{color:#ffc21a;font-weight:700}
+
+/* Pieces list */
+.pieces-list{margin-top:8px}
+.piece-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.piece-row input{flex:1;min-width:0}
+.piece-row .piece-qty{width:70px}
+.piece-row .piece-label{font-size:11px;color:#8a9ab0;width:40px;text-align:center;flex-shrink:0}
+
+/* Error */
+.error{color:#ff8585;font-size:12px;margin-top:8px;display:none}
+
+/* Info tip */
+.tip{font-size:11px;color:#8a9ab0;margin-top:8px;line-height:1.5}
+
+/* Panel section hidden */
+.panel{display:none}
+.panel.active{display:block}
+
+footer{text-align:center;padding:20px;font-size:11px;color:#4a5568;border-top:1px solid #2a3240}
+a.back-link{color:#ffc21a;text-decoration:none;font-size:12px}
+a.back-link:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="badge">Bonus B7</div>
+  <h1>Kalkulator rezanja</h1>
+  <p>Interaktivni alat za planiranje i optimizaciju rezova</p>
+</div>
+<div class="main">
+
+  <div class="tabs">
+    <div class="tab active" onclick="showPanel('odpad')">Optimizacija otpada</div>
+    <div class="tab" onclick="showPanel('pocet')">Broj komada iz ploče</div>
+    <div class="tab" onclick="showPanel('naklon')">Dužina pri nagibu</div>
+    <div class="tab" onclick="showPanel('kolin')">Spojevi moždanicima</div>
+  </div>
+
+  <!-- PANEL 1: Waste optimization -->
+  <div class="panel active" id="panel-odpad">
+    <div class="card">
+      <div class="card-title">Optimizacija otpada</div>
+      <div class="field">
+        <label>Dužina ploče (mm)</label>
+        <input type="number" id="board-len" placeholder="npr. 2440" value="2440">
+      </div>
+      <div class="field">
+        <label>Širina reza testere — kerf (mm)</label>
+        <input type="number" id="kerf" placeholder="npr. 3" value="3" step="0.5">
+      </div>
+      <div class="field">
+        <label>Komadi za sečenje</label>
+        <div class="pieces-list" id="pieces-list">
+          <div class="piece-row">
+            <input type="number" class="piece-len" placeholder="dužina mm" value="600">
+            <span class="piece-label">×</span>
+            <input type="number" class="piece-qty" placeholder="kom" value="2">
+            <button class="btn-rm" onclick="removePiece(this)">✕</button>
+          </div>
+          <div class="piece-row">
+            <input type="number" class="piece-len" placeholder="dužina mm" value="400">
+            <span class="piece-label">×</span>
+            <input type="number" class="piece-qty" placeholder="kom" value="3">
+            <button class="btn-rm" onclick="removePiece(this)">✕</button>
+          </div>
+        </div>
+        <button class="btn-add" onclick="addPiece()">+ Dodaj komad</button>
+      </div>
+      <button class="btn-calc" onclick="calcWaste()">Izračunaj</button>
+      <div class="error" id="err-odpad"></div>
+    </div>
+    <div class="result" id="res-odpad">
+      <div class="result-title">Rezultat</div>
+      <div id="res-odpad-content"></div>
+    </div>
+  </div>
+
+  <!-- PANEL 2: Count from board -->
+  <div class="panel" id="panel-pocet">
+    <div class="card">
+      <div class="card-title">Koliko komada iz jedne ploče</div>
+      <div class="row2">
+        <div class="field">
+          <label>Dužina ploče (mm)</label>
+          <input type="number" id="bd-len" placeholder="2440" value="2440">
+        </div>
+        <div class="field">
+          <label>Širina ploče (mm)</label>
+          <input type="number" id="bd-wid" placeholder="1220" value="1220">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>Dužina komada (mm)</label>
+          <input type="number" id="pc-len" placeholder="300" value="300">
+        </div>
+        <div class="field">
+          <label>Širina komada (mm)</label>
+          <input type="number" id="pc-wid" placeholder="200" value="200">
+        </div>
+      </div>
+      <div class="field">
+        <label>Kerf (mm)</label>
+        <input type="number" id="kerf2" placeholder="3" value="3" step="0.5">
+      </div>
+      <button class="btn-calc" onclick="calcCount()">Izračunaj</button>
+      <div class="error" id="err-pocet"></div>
+    </div>
+    <div class="result" id="res-pocet">
+      <div class="result-title">Rezultat</div>
+      <div id="res-pocet-content"></div>
+    </div>
+  </div>
+
+  <!-- PANEL 3: Angled cut length -->
+  <div class="panel" id="panel-naklon">
+    <div class="card">
+      <div class="card-title">Dužina pri nagibu (kosi rez)</div>
+      <div class="row2">
+        <div class="field">
+          <label>Visina (A) — mm</label>
+          <input type="number" id="an-h" placeholder="200" value="200">
+        </div>
+        <div class="field">
+          <label>Ugao nagiba (°)</label>
+          <input type="number" id="an-angle" placeholder="45" value="45" min="1" max="89">
+        </div>
+      </div>
+      <div class="tip">Proračun dužine hipotenuze pri rezu pod datim uglom (dužina materijala kod kosih rezova i sanki za kose rezove).</div>
+      <button class="btn-calc" onclick="calcAngle()">Izračunaj</button>
+    </div>
+    <div class="result" id="res-naklon">
+      <div class="result-title">Rezultat</div>
+      <div id="res-naklon-content"></div>
+    </div>
+  </div>
+
+  <!-- PANEL 4: Dowel joint calculator -->
+  <div class="panel" id="panel-kolin">
+    <div class="card">
+      <div class="card-title">Spojevi moždanicima — raspored</div>
+      <div class="row2">
+        <div class="field">
+          <label>Dužina spoja (mm)</label>
+          <input type="number" id="dj-len" placeholder="400" value="400">
+        </div>
+        <div class="field">
+          <label>Prečnik moždanika (mm)</label>
+          <input type="number" id="dj-dia" placeholder="8" value="8">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>Debljina drveta (mm)</label>
+          <input type="number" id="dj-thick" placeholder="20" value="20">
+        </div>
+        <div class="field">
+          <label>Ivica — min. rastojanje (mm)</label>
+          <input type="number" id="dj-edge" placeholder="20" value="20">
+        </div>
+      </div>
+      <button class="btn-calc" onclick="calcDowel()">Izračunaj</button>
+    </div>
+    <div class="result" id="res-kolin">
+      <div class="result-title">Rezultat</div>
+      <div id="res-kolin-content"></div>
+    </div>
+  </div>
+
+</div>
+<footer>
+  <a class="back-link" href="./">← Nazad na pregled sadržaja</a><br>
+  <span>Majstor Naprava — Kalkulator rezanja</span>
+</footer>
+<script>
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function addPiece() {
+  const list = document.getElementById('pieces-list');
+  const row = document.createElement('div');
+  row.className = 'piece-row';
+  row.innerHTML = '<input type="number" class="piece-len" placeholder="dužina mm"><span class="piece-label">×</span><input type="number" class="piece-qty" placeholder="kom" value="1"><button class="btn-rm" onclick="removePiece(this)">✕</button>';
+  list.appendChild(row);
+}
+
+function removePiece(btn) {
+  const rows = document.querySelectorAll('.piece-row');
+  if (rows.length > 1) btn.parentElement.remove();
+}
+
+function calcWaste() {
+  const boardLen = parseFloat(document.getElementById('board-len').value);
+  const kerf = parseFloat(document.getElementById('kerf').value) || 3;
+  const err = document.getElementById('err-odpad');
+  err.style.display = 'none';
+
+  const rows = document.querySelectorAll('.piece-row');
+  let pieces = [];
+  rows.forEach(r => {
+    const len = parseFloat(r.querySelector('.piece-len').value);
+    const qty = parseInt(r.querySelector('.piece-qty').value) || 1;
+    if (len > 0) for (let i = 0; i < qty; i++) pieces.push(len);
+  });
+
+  if (!boardLen || pieces.length === 0) { err.textContent = 'Unesi dužinu ploče i bar jedan komad.'; err.style.display='block'; return; }
+
+  // Sort descending for greedy
+  pieces.sort((a,b) => b - a);
+  let boards = [[]], boardUsed = [0];
+  let oversize = [];
+
+  pieces.forEach(p => {
+    if (p > boardLen) { oversize.push(p); return; }
+    let placed = false;
+    for (let i = 0; i < boards.length; i++) {
+      const needed = boardUsed[i] + (boardUsed[i] > 0 ? kerf : 0) + p;
+      if (needed <= boardLen) { boards[i].push(p); boardUsed[i] = needed; placed = true; break; }
+    }
+    if (!placed) { boards.push([p]); boardUsed.push(p); }
+  });
+
+  const totalPieces = pieces.length;
+  const usedMm = boardUsed.reduce((a,b)=>a+b,0);
+  const totalMm = boards.length * boardLen;
+  const wasteMm = totalMm - usedMm;
+  const wastePct = ((wasteMm / totalMm) * 100).toFixed(1);
+
+  let html = '';
+  if (oversize.length) html += `<div class="stat-row"><span class="stat-label">⚠ Komadi duži od ploče</span><span class="stat-value red">${oversize.join(', ')} mm</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">Potreban broj ploča</span><span class="stat-value gold">${boards.length} kom</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">Ukupno komada</span><span class="stat-value">${totalPieces} kom</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">Otpad</span><span class="stat-value ${wastePct > 20 ? 'red' : ''}">${wasteMm.toFixed(0)} mm (${wastePct}%)</span></div>`;
+  html += `<div class="waste-bar"><div class="waste-fill" style="width:${100-wastePct}%"></div></div>`;
+  html += `<div class="result-title" style="margin-top:14px">Plan rezanja (ploča po ploča)</div>`;
+  boards.forEach((b, i) => {
+    const used = boardUsed[i];
+    const waste = boardLen - used;
+    html += `<div style="margin-bottom:10px"><div style="font-size:11px;color:#ffc21a;margin-bottom:6px">Ploča ${i+1} — preostaje ${waste.toFixed(0)} mm</div>`;
+    b.forEach((p, j) => { html += `<div class="cut-item"><div class="cut-num">${j+1}</div><div class="cut-label">Komad ${j+1}</div><div class="cut-mm">${p} mm</div></div>`; });
+    html += '</div>';
+  });
+
+  const res = document.getElementById('res-odpad');
+  document.getElementById('res-odpad-content').innerHTML = html;
+  res.classList.add('show');
+}
+
+function calcCount() {
+  const bL = parseFloat(document.getElementById('bd-len').value);
+  const bW = parseFloat(document.getElementById('bd-wid').value);
+  const pL = parseFloat(document.getElementById('pc-len').value);
+  const pW = parseFloat(document.getElementById('pc-wid').value);
+  const kerf = parseFloat(document.getElementById('kerf2').value) || 3;
+  const err = document.getElementById('err-pocet');
+  err.style.display = 'none';
+
+  if (!bL || !bW || !pL || !pW) { err.textContent = 'Unesi sve mere.'; err.style.display='block'; return; }
+  if (pL > bL || pW > bW) { err.textContent = 'Komad je veći od ploče.'; err.style.display='block'; return; }
+
+  const cols1 = Math.floor((bL + kerf) / (pL + kerf));
+  const rows1 = Math.floor((bW + kerf) / (pW + kerf));
+  const count1 = cols1 * rows1;
+
+  const cols2 = Math.floor((bL + kerf) / (pW + kerf));
+  const rows2 = Math.floor((bW + kerf) / (pL + kerf));
+  const count2 = cols2 * rows2;
+
+  const best = Math.max(count1, count2);
+  const bestOrient = count1 >= count2 ? 'prav' : 'okrenut (90°)';
+
+  const usedArea = best * pL * pW;
+  const totalArea = bL * bW;
+  const wasteArea = ((1 - usedArea/totalArea)*100).toFixed(1);
+
+  let html = '';
+  html += `<div class="stat-row"><span class="stat-label">Pravo (${pL}×${pW})</span><span class="stat-value">${count1} kom (${cols1}×${rows1})</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">Okrenuto (${pW}×${pL})</span><span class="stat-value">${count2} kom (${cols2}×${rows2})</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">Najbolja varijanta</span><span class="stat-value gold">${best} kom — ${bestOrient}</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">Otpad površine</span><span class="stat-value ${wasteArea > 25 ? 'red' : ''}">${wasteArea}%</span></div>`;
+  html += `<div class="waste-bar"><div class="waste-fill" style="width:${100-wasteArea}%"></div></div>`;
+
+  document.getElementById('res-pocet-content').innerHTML = html;
+  document.getElementById('res-pocet').classList.add('show');
+}
+
+function calcAngle() {
+  const h = parseFloat(document.getElementById('an-h').value);
+  const angle = parseFloat(document.getElementById('an-angle').value);
+
+  if (!h || !angle || angle <= 0 || angle >= 90) {
+    document.getElementById('res-naklon-content').innerHTML = '<div class="stat-row"><span class="stat-label">Greška</span><span class="stat-value red">Unesi visinu i ugao 1–89°</span></div>';
+    document.getElementById('res-naklon').classList.add('show');
+    return;
+  }
+
+  const rad = angle * Math.PI / 180;
+  const hyp = h / Math.sin(rad);
+  const base = h / Math.tan(rad);
+
+  let html = '';
+  html += `<div class="stat-row"><span class="stat-label">Dužina reza (hipotenuza)</span><span class="stat-value gold">${hyp.toFixed(1)} mm</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">Osnova (horizontalna)</span><span class="stat-value">${base.toFixed(1)} mm</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">Visina (uneto)</span><span class="stat-value">${h} mm</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">Ugao</span><span class="stat-value">${angle}°</span></div>`;
+  html += `<div class="tip" style="margin-top:10px">Ovaj proračun je pogodan za sanke za kose rezove i kose spojeve. Hipotenuza = dužina materijala.</div>`;
+
+  document.getElementById('res-naklon-content').innerHTML = html;
+  document.getElementById('res-naklon').classList.add('show');
+}
+
+function calcDowel() {
+  const len = parseFloat(document.getElementById('dj-len').value);
+  const dia = parseFloat(document.getElementById('dj-dia').value) || 8;
+  const thick = parseFloat(document.getElementById('dj-thick').value) || 20;
+  const edge = parseFloat(document.getElementById('dj-edge').value) || 20;
+
+  if (!len) {
+    document.getElementById('res-kolin-content').innerHTML = '<div class="stat-row"><span class="stat-label">Greška</span><span class="stat-value red">Unesi dužinu spoja.</span></div>';
+    document.getElementById('res-kolin').classList.add('show');
+    return;
+  }
+
+  const spacing = Math.min(dia * 4, 50);
+  const available = len - 2 * edge;
+  const count = Math.max(2, Math.floor(available / spacing) + 1);
+  const actualSpacing = available / (count - 1);
+  const holeDepth = dia * 2.5;
+  const holeDia = dia;
+
+  let html = '';
+  html += `<div class="stat-row"><span class="stat-label">Preporučeni broj moždanika</span><span class="stat-value gold">${count} kom</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">Razmak moždanika</span><span class="stat-value">${actualSpacing.toFixed(0)} mm</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">Prečnik burgije</span><span class="stat-value">${holeDia} mm (tačno)</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">Dubina bušenja</span><span class="stat-value">${holeDepth.toFixed(0)} mm</span></div>`;
+  html += `<div class="stat-row"><span class="stat-label">Dužina moždanika</span><span class="stat-value">${(holeDepth * 2).toFixed(0)} mm</span></div>`;
+  html += `<div class="result-title" style="margin-top:14px">Položaj moždanika od leve ivice</div>`;
+  for (let i = 0; i < count; i++) {
+    const pos = edge + i * actualSpacing;
+    html += `<div class="cut-item"><div class="cut-num">${i+1}</div><div class="cut-label">Moždanik ${i+1}</div><div class="cut-mm">${pos.toFixed(0)} mm</div></div>`;
+  }
+
+  document.getElementById('res-kolin-content').innerHTML = html;
+  document.getElementById('res-kolin').classList.add('show');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Vodič kroz vrste drveta — Praktičan pregled za kućnu radionicu</title>
+<style>
+
+@page { size: 210mm 297mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #F4EFE4; color: #16191C; font-size: 11pt; }
+
+/* ---- COVER ---- */
+.cover {
+  page-break-after: always;
+  background: #14181C;
+  width: 210mm;
+  height: 297mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30mm 25mm;
+}
+.cover-brand { font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: #FFC21A; margin-bottom: 32pt; font-family: 'Courier New', monospace; }
+.cover-border { border: 2px solid #FFC21A; padding: 24pt 32pt; width: 100%; }
+.cover-title { font-size: 28pt; font-weight: 900; color: #FFC21A; letter-spacing: .05em; text-transform: uppercase; line-height: 1.1; margin: 0 0 12pt; }
+.cover-sub { font-size: 13pt; color: #A8B2BA; font-style: italic; margin: 0 0 20pt; }
+.cover-divider { width: 60pt; height: 2px; background: #FFC21A; margin: 20pt auto; }
+.cover-desc { font-size: 10pt; color: #A8B2BA; line-height: 1.6; }
+
+/* ---- PAGES ---- */
+.page {
+  page-break-after: always;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.page-last { page-break-after: avoid; }
+.page-header {
+  background: #14181C;
+  color: #FFC21A;
+  padding: 8pt 14pt;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+.page-header-title { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; font-family: 'Courier New', monospace; }
+.page-header-num { font-size: 8pt; font-family: 'Courier New', monospace; }
+.page-content { padding: 14pt 16pt; flex: 1; }
+.page-footer { text-align: center; font-size: 7.5pt; color: #7A838A; padding: 6pt 14pt 10pt; font-family: 'Courier New', monospace; border-top: 1px solid #E1D9C8; }
+
+/* ---- TYPOGRAPHY ---- */
+h1 { font-size: 16pt; font-weight: 900; color: #14181C; margin: 0 0 14pt; }
+h2 { font-size: 13pt; font-weight: 700; color: #14181C; margin: 14pt 0 8pt; border-left: 4px solid #FFC21A; padding-left: 8pt; }
+h3 { font-size: 11pt; font-weight: 700; color: #5B9BFF; margin: 10pt 0 5pt; }
+p { font-size: 10.5pt; line-height: 1.65; color: #333A42; margin: 0 0 8pt; }
+ul { margin: 0 0 10pt 0; padding-left: 18pt; }
+ul li { font-size: 10.5pt; line-height: 1.6; color: #333A42; margin-bottom: 4pt; }
+
+/* ---- INFO BOX ---- */
+.info-box { background: #fff; border: 1px solid #E1D9C8; border-left: 4px solid #FFC21A; border-radius: 6pt; padding: 10pt 14pt; margin: 12pt 0; }
+.info-box-title { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #FFC21A; margin: 0 0 5pt; font-family: 'Courier New', monospace; }
+.info-box p { margin: 0; font-size: 10pt; }
+
+.tip-box { background: #EBF4FF; border: 1px solid #BDD8F5; border-left: 4px solid #5B9BFF; border-radius: 6pt; padding: 10pt 14pt; margin: 12pt 0; }
+.tip-box-title { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #5B9BFF; margin: 0 0 5pt; font-family: 'Courier New', monospace; }
+
+/* ---- WOOD CARD ---- */
+.wood-card { background: #fff; border: 1px solid #E1D9C8; border-radius: 8pt; padding: 12pt 14pt; margin: 10pt 0; }
+.wood-name { font-size: 13pt; font-weight: 900; color: #14181C; margin: 0 0 2pt; }
+.wood-latin { font-size: 9pt; color: #7A838A; font-style: italic; margin: 0 0 8pt; font-family: 'Courier New', monospace; }
+.wood-badges { display: flex; gap: 6pt; flex-wrap: wrap; margin-bottom: 8pt; }
+.badge { font-size: 8pt; font-weight: 700; padding: 3pt 7pt; border-radius: 4pt; letter-spacing: .06em; text-transform: uppercase; }
+.badge-hard { background: #14181C; color: #FFC21A; }
+.badge-soft { background: #E8EFF5; color: #4A5259; }
+.badge-medium { background: #FFF3CD; color: #8A6900; }
+.badge-price-low { background: #D4F7E0; color: #0A6B2E; }
+.badge-price-mid { background: #FFF3CD; color: #8A6900; }
+.badge-price-high { background: #FDECEA; color: #9B2020; }
+.wood-desc { font-size: 10pt; line-height: 1.6; color: #4A5259; margin: 0 0 8pt; }
+.wood-props { display: grid; grid-template-columns: 1fr 1fr; gap: 4pt 12pt; }
+.wood-prop { font-size: 9.5pt; color: #4A5259; }
+.wood-prop strong { color: #14181C; }
+
+/* ---- RATING BAR ---- */
+.rating-row { display: flex; align-items: center; gap: 6pt; margin: 3pt 0; }
+.rating-label { font-size: 8.5pt; color: #7A838A; width: 80pt; flex-shrink: 0; }
+.rating-bar { flex: 1; height: 7pt; background: #E1D9C8; border-radius: 4pt; overflow: hidden; }
+.rating-fill { height: 100%; border-radius: 4pt; background: #FFC21A; }
+.rating-fill.blue { background: #5B9BFF; }
+.rating-fill.green { background: #4CAF7D; }
+.rating-fill.red { background: #E05252; }
+.rating-num { font-size: 8.5pt; color: #7A838A; width: 20pt; text-align: right; flex-shrink: 0; }
+
+/* ---- TABLE ---- */
+.cmp-table { width: 100%; border-collapse: collapse; margin: 10pt 0; font-size: 9.5pt; }
+.cmp-table thead tr { background: #1B2126; }
+.cmp-table thead th { color: #FFC21A; padding: 7pt 8pt; text-align: left; font-size: 8pt; letter-spacing: .1em; text-transform: uppercase; font-family: 'Courier New', monospace; border-bottom: 2px solid #FFC21A; }
+.cmp-table tbody tr:nth-child(odd) { background: #F4EFE4; }
+.cmp-table tbody tr:nth-child(even) { background: #fff; }
+.cmp-table tbody td { padding: 7pt 8pt; border-bottom: 1px solid #E1D9C8; vertical-align: middle; }
+.cmp-table tbody td:first-child { font-weight: 700; }
+
+/* ---- CLOSING ---- */
+.closing { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 50pt 30pt; flex: 1; }
+.closing-check { font-size: 48pt; margin-bottom: 16pt; }
+.closing-title { font-size: 20pt; font-weight: 900; color: #14181C; margin: 0 0 16pt; }
+.closing-p { font-size: 11pt; color: #4A5259; line-height: 1.65; max-width: 320pt; margin: 0 auto 10pt; }
+.closing-brand { margin-top: 28pt; font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: #FFC21A; font-family: 'Courier New', monospace; }
+
+.section-label { font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #5B9BFF; font-family: 'Courier New', monospace; font-weight: 700; margin: 0 0 8pt; border-bottom: 1px solid #E1D9C8; padding-bottom: 4pt; }
+
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="cover-brand">Majstor Naprava · Referentni priručnik</div>
+  <div class="cover-border">
+    <div class="cover-title">Vrste<br>drveta</div>
+    <div class="cover-sub">Svojstva i primena — praktičan pregled za kućnu radionicu</div>
+    <div class="cover-divider"></div>
+    <div class="cover-desc">Koje drvo kupiti i za šta? Tvrdoća, cena, obradivost<br>i najčešća primena — sve na jednom mestu.</div>
+  </div>
+</div>
+
+<!-- ============ PAGE 1: UVOD ============ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Vodič kroz vrste drveta</span>
+    <span class="page-header-num">1</span>
+  </div>
+  <div class="page-content">
+    <h1>Kako čitati ovaj vodič</h1>
+    <p>Svako drvo ima drugačija svojstva — tvrdoću, žicu, cenu, obradivost. Izabrati pogrešno znači: tup alat, iskidane ivice ili proizvod koji se za godinu dana deformiše. Izabrati ispravno je pola posla.</p>
+    <p>Ovaj vodič je podeljen na dva dela:</p>
+    <ul>
+      <li><strong>Lišćari</strong> (tvrdo drvo) — hrast, bukva, jasen, orah, trešnja, grab. Izdržljivi, lepi, skuplji.</li>
+      <li><strong>Četinari</strong> (meko drvo) — bor, smrča, jela, ariš. Jeftiniji, lakši, brži za obradu.</li>
+    </ul>
+    <p>Na kraju nalaziš uporednu tabelu i savete gde se drvo u Srbiji kupuje.</p>
+    <div class="info-box">
+      <div class="info-box-title">Kako se ocenjuje tvrdoća?</div>
+      <p>Koristimo Jankinu skalu tvrdoće (Janka hardness test). Rezultat je u lbf (funtama sile). Što je broj veći, to je teže zabiti ekser u drvo ili ga ogrebati. Za kućnu radionicu je u praksi važna kategorija: meko / srednje / tvrdo.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Skala vlažnosti drveta</div>
+      <p><strong>Sveže:</strong> &gt;30 % vlage — NE KUPUJ za stolarske radove, skuplja se i puca.<br>
+      <strong>Prirodno sušeno:</strong> 15–20 % — standard u pilani; ostavi da odleži u zagrejanom prostoru.<br>
+      <strong>Komorno sušeno:</strong> 8–12 % — idealno za nameštaj i preciznije radove.<br>
+      <strong>Suvo za ogrev:</strong> &lt;20 % — za radionicu ga ne koristi.</p>
+    </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič kroz vrste drveta</div>
+</div>
+
+<!-- ============ PAGE 2: HRAST ============ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Vodič kroz vrste drveta · Lišćari</span>
+    <span class="page-header-num">2</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Lišćari — tvrdo drvo</div>
+    <div class="wood-card">
+      <div class="wood-name">Hrast lužnjak / kitnjak</div>
+      <div class="wood-latin">Quercus robur / Quercus petraea</div>
+      <div class="wood-badges">
+        <span class="badge badge-hard">Tvrdo</span>
+        <span class="badge badge-price-mid">Srednja cena</span>
+      </div>
+      <p class="wood-desc">Najčešće korišćeno tvrdo drvo u Srbiji. Izražen crtež, izdržljivo, otporno na vodu i insekte. Nameštaj, podovi, naprave za teško opterećenje.</p>
+      <div class="rating-row"><span class="rating-label">Tvrdoća</span><div class="rating-bar"><div class="rating-fill" style="width:78%"></div></div><span class="rating-num">1290</span></div>
+      <div class="rating-row"><span class="rating-label">Obradivost</span><div class="rating-bar"><div class="rating-fill blue" style="width:60%"></div></div><span class="rating-num">★★★</span></div>
+      <div class="rating-row"><span class="rating-label">Trajnost</span><div class="rating-bar"><div class="rating-fill green" style="width:90%"></div></div><span class="rating-num">★★★★★</span></div>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Gustina:</strong> 700 kg/m³</div>
+        <div class="wood-prop"><strong>Vlažnost:</strong> komorno sušen</div>
+        <div class="wood-prop"><strong>Površina:</strong> ulje, lak, vosak</div>
+        <div class="wood-prop"><strong>Cena/m³:</strong> 60.000–90.000 RSD</div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <div class="tip-box-title">Praktičan savet</div>
+      <p>Hrast u reakciji sa vodom i gvožđem pocrni — ne koristi čelične zavrtnje bez zaštite, inače dobijaš crne mrlje. Biraj nerđajuće ili pocinkovane spojne elemente.</p>
+    </div>
+    <div class="wood-card">
+      <div class="wood-name">Bukva</div>
+      <div class="wood-latin">Fagus sylvatica</div>
+      <div class="wood-badges">
+        <span class="badge badge-hard">Tvrdo</span>
+        <span class="badge badge-price-low">Niska cena</span>
+      </div>
+      <p class="wood-desc">Najdostupnije tvrdo drvo. Ujednačena žica, dobro se obrađuje, prima lakove i morilke. Nameštaj, naprave, igračke.</p>
+      <div class="rating-row"><span class="rating-label">Tvrdoća</span><div class="rating-bar"><div class="rating-fill" style="width:72%"></div></div><span class="rating-num">1300</span></div>
+      <div class="rating-row"><span class="rating-label">Obradivost</span><div class="rating-bar"><div class="rating-fill blue" style="width:80%"></div></div><span class="rating-num">★★★★</span></div>
+      <div class="rating-row"><span class="rating-label">Trajnost</span><div class="rating-bar"><div class="rating-fill green" style="width:50%"></div></div><span class="rating-num">★★★</span></div>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Gustina:</strong> 720 kg/m³</div>
+        <div class="wood-prop"><strong>Vlažnost:</strong> komorno sušena</div>
+        <div class="wood-prop"><strong>Površina:</strong> lak, ulje, morilka</div>
+        <div class="wood-prop"><strong>Cena/m³:</strong> 35.000–60.000 RSD</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič kroz vrste drveta</div>
+</div>
+
+<!-- ============ PAGE 3: JASEN, ORAH ============ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Vodič kroz vrste drveta · Lišćari</span>
+    <span class="page-header-num">3</span>
+  </div>
+  <div class="page-content">
+    <div class="wood-card">
+      <div class="wood-name">Jasen</div>
+      <div class="wood-latin">Fraxinus excelsior</div>
+      <div class="wood-badges">
+        <span class="badge badge-hard">Tvrdo</span>
+        <span class="badge badge-price-mid">Srednja cena</span>
+      </div>
+      <p class="wood-desc">Elastično i žilavo. Tipična svetla boja sa izraženom žicom. Idealno za alat, drške, sportsku opremu, naprave izložene udarcima i vibracijama.</p>
+      <div class="rating-row"><span class="rating-label">Tvrdoća</span><div class="rating-bar"><div class="rating-fill" style="width:80%"></div></div><span class="rating-num">1320</span></div>
+      <div class="rating-row"><span class="rating-label">Elastičnost</span><div class="rating-bar"><div class="rating-fill blue" style="width:95%"></div></div><span class="rating-num">★★★★★</span></div>
+      <div class="rating-row"><span class="rating-label">Trajnost</span><div class="rating-bar"><div class="rating-fill green" style="width:60%"></div></div><span class="rating-num">★★★</span></div>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Gustina:</strong> 680 kg/m³</div>
+        <div class="wood-prop"><strong>Površina:</strong> ulje, lak</div>
+        <div class="wood-prop"><strong>Cena/m³:</strong> 50.000–75.000 RSD</div>
+        <div class="wood-prop"><strong>Pažnja:</strong> osetljiv na vlagu</div>
+      </div>
+    </div>
+    <div class="wood-card">
+      <div class="wood-name">Orah</div>
+      <div class="wood-latin">Juglans regia</div>
+      <div class="wood-badges">
+        <span class="badge badge-hard">Tvrdo</span>
+        <span class="badge badge-price-high">Skupo</span>
+      </div>
+      <p class="wood-desc">Tamnosmeđe drvo sa elegantnim crtežom. Simbol vrhunskih stolara. Prelepi rezultati, ali zahteva strpljenje pri obradi. Luksuzni nameštaj, dekoracije.</p>
+      <div class="rating-row"><span class="rating-label">Tvrdoća</span><div class="rating-bar"><div class="rating-fill" style="width:65%"></div></div><span class="rating-num">1010</span></div>
+      <div class="rating-row"><span class="rating-label">Obradivost</span><div class="rating-bar"><div class="rating-fill blue" style="width:70%"></div></div><span class="rating-num">★★★★</span></div>
+      <div class="rating-row"><span class="rating-label">Estetika</span><div class="rating-bar"><div class="rating-fill green" style="width:98%"></div></div><span class="rating-num">★★★★★</span></div>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Gustina:</strong> 640 kg/m³</div>
+        <div class="wood-prop"><strong>Površina:</strong> ulje, voskiranje</div>
+        <div class="wood-prop"><strong>Cena/m³:</strong> 100.000–225.000 RSD</div>
+        <div class="wood-prop"><strong>Savet:</strong> lep i bez premaza</div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <div class="tip-box-title">Gde jeftinije kupiti orah?</div>
+      <p>Traži kod lokalnih pilanara ili u oglasima — seljaci i baštovani povremeno seku orahe i prodaju ih za delić veleprodajne cene. Košta vremena, ali uštediš 60–70 %.</p>
+    </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič kroz vrste drveta</div>
+</div>
+
+<!-- ============ PAGE 4: TREŠNJA, GRAB ============ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Vodič kroz vrste drveta · Lišćari</span>
+    <span class="page-header-num">4</span>
+  </div>
+  <div class="page-content">
+    <div class="wood-card">
+      <div class="wood-name">Divlja trešnja</div>
+      <div class="wood-latin">Prunus avium</div>
+      <div class="wood-badges">
+        <span class="badge badge-medium">Srednje tvrdo</span>
+        <span class="badge badge-price-mid">Srednja cena</span>
+      </div>
+      <p class="wood-desc">Crvenkastosmeđa boja koja s vremenom tamni. Prijatna obrada, minimalno kidanje vlakana. Omiljena za kuhinjski pribor, sitne predmete, ukrasne delove.</p>
+      <div class="rating-row"><span class="rating-label">Tvrdoća</span><div class="rating-bar"><div class="rating-fill" style="width:58%"></div></div><span class="rating-num">950</span></div>
+      <div class="rating-row"><span class="rating-label">Obradivost</span><div class="rating-bar"><div class="rating-fill blue" style="width:85%"></div></div><span class="rating-num">★★★★</span></div>
+      <div class="rating-row"><span class="rating-label">Estetika</span><div class="rating-bar"><div class="rating-fill green" style="width:88%"></div></div><span class="rating-num">★★★★</span></div>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Gustina:</strong> 580 kg/m³</div>
+        <div class="wood-prop"><strong>Površina:</strong> ulje, voskiranje</div>
+        <div class="wood-prop"><strong>Cena/m³:</strong> 60.000–100.000 RSD</div>
+        <div class="wood-prop"><strong>Pogodno:</strong> struganje</div>
+      </div>
+    </div>
+    <div class="wood-card">
+      <div class="wood-name">Grab</div>
+      <div class="wood-latin">Carpinus betulus</div>
+      <div class="wood-badges">
+        <span class="badge badge-hard">Veoma tvrdo</span>
+        <span class="badge badge-price-low">Niska cena</span>
+      </div>
+      <p class="wood-desc">Najtvrđe domaće drvo. Bela do sivkasta boja, izuzetna otpornost na habanje. Za naprave i vođice koje se najviše troše — sanke, klizne površine, vođice.</p>
+      <div class="rating-row"><span class="rating-label">Tvrdoća</span><div class="rating-bar"><div class="rating-fill" style="width:95%"></div></div><span class="rating-num">1680</span></div>
+      <div class="rating-row"><span class="rating-label">Obradivost</span><div class="rating-bar"><div class="rating-fill blue" style="width:40%"></div></div><span class="rating-num">★★</span></div>
+      <div class="rating-row"><span class="rating-label">Trajnost</span><div class="rating-bar"><div class="rating-fill green" style="width:92%"></div></div><span class="rating-num">★★★★★</span></div>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Gustina:</strong> 790 kg/m³</div>
+        <div class="wood-prop"><strong>Površina:</strong> ulje, premaz</div>
+        <div class="wood-prop"><strong>Cena/m³:</strong> 30.000–45.000 RSD</div>
+        <div class="wood-prop"><strong>Savet:</strong> brzo tupi alat</div>
+      </div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Grab za naprave</div>
+      <p>U planovima Majstor Naprava grab se preporučuje za klizne površine sanki i vodeće lajsne. Jeftin je, a drvo se maže pčelinjim voskom — tada klize kao po ledu.</p>
+    </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič kroz vrste drveta</div>
+</div>
+
+<!-- ============ PAGE 5: ČETINARI ============ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Vodič kroz vrste drveta · Četinari</span>
+    <span class="page-header-num">5</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Četinari — meko drvo</div>
+    <div class="wood-card">
+      <div class="wood-name">Bor</div>
+      <div class="wood-latin">Pinus sylvestris</div>
+      <div class="wood-badges">
+        <span class="badge badge-soft">Meko</span>
+        <span class="badge badge-price-low">Jeftino</span>
+      </div>
+      <p class="wood-desc">Najdostupnija građa u svakoj građevinskoj prodavnici. Svetložuta sa smolastim kanalima. Brzo se obrađuje, ali se lako ogrebe. Naprave, oplate, probni komadi.</p>
+      <div class="rating-row"><span class="rating-label">Tvrdoća</span><div class="rating-bar"><div class="rating-fill" style="width:28%"></div></div><span class="rating-num">870</span></div>
+      <div class="rating-row"><span class="rating-label">Obradivost</span><div class="rating-bar"><div class="rating-fill blue" style="width:95%"></div></div><span class="rating-num">★★★★★</span></div>
+      <div class="rating-row"><span class="rating-label">Cena</span><div class="rating-bar"><div class="rating-fill green" style="width:98%"></div></div><span class="rating-num">★★★★★</span></div>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Gustina:</strong> 530 kg/m³</div>
+        <div class="wood-prop"><strong>Površina:</strong> lazura, premaz</div>
+        <div class="wood-prop"><strong>Cena/m³:</strong> 12.500–25.000 RSD</div>
+        <div class="wood-prop"><strong>Pažnja:</strong> kvrge, smola</div>
+      </div>
+    </div>
+    <div class="wood-card">
+      <div class="wood-name">Smrča</div>
+      <div class="wood-latin">Picea abies</div>
+      <div class="wood-badges">
+        <span class="badge badge-soft">Meko</span>
+        <span class="badge badge-price-low">Jeftino</span>
+      </div>
+      <p class="wood-desc">Fino belo drvo, prava žica, malo smole. Standard u građevini. Za radionicu: unutrašnji elementi naprava, kalupi, privremeni delovi. Ne prima lak tako lepo kao lišćari.</p>
+      <div class="rating-row"><span class="rating-label">Tvrdoća</span><div class="rating-bar"><div class="rating-fill" style="width:22%"></div></div><span class="rating-num">480</span></div>
+      <div class="rating-row"><span class="rating-label">Obradivost</span><div class="rating-bar"><div class="rating-fill blue" style="width:95%"></div></div><span class="rating-num">★★★★★</span></div>
+      <div class="rating-row"><span class="rating-label">Cena</span><div class="rating-bar"><div class="rating-fill green" style="width:98%"></div></div><span class="rating-num">★★★★★</span></div>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Gustina:</strong> 470 kg/m³</div>
+        <div class="wood-prop"><strong>Površina:</strong> premaz, lazura</div>
+        <div class="wood-prop"><strong>Cena/m³:</strong> 10.000–22.500 RSD</div>
+        <div class="wood-prop"><strong>Pogodno:</strong> tesanje, rendisanje</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič kroz vrste drveta</div>
+</div>
+
+<!-- ============ PAGE 6: ARIŠ, ŠPERPLOČA ============ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Vodič kroz vrste drveta · Četinari i ploče</span>
+    <span class="page-header-num">6</span>
+  </div>
+  <div class="page-content">
+    <div class="wood-card">
+      <div class="wood-name">Ariš</div>
+      <div class="wood-latin">Larix decidua</div>
+      <div class="wood-badges">
+        <span class="badge badge-medium">Srednje tvrdo</span>
+        <span class="badge badge-price-mid">Srednja cena</span>
+      </div>
+      <p class="wood-desc">Najotporniji četinar na vlagu. Crvenonarandžasta boja, gusta žica. Pogodan i za spoljne delove naprava, terase, prozore. Tvrđi od bora, ali i dalje lako obradiv.</p>
+      <div class="rating-row"><span class="rating-label">Tvrdoća</span><div class="rating-bar"><div class="rating-fill" style="width:46%"></div></div><span class="rating-num">830</span></div>
+      <div class="rating-row"><span class="rating-label">Vlaga</span><div class="rating-bar"><div class="rating-fill green" style="width:88%"></div></div><span class="rating-num">★★★★★</span></div>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Gustina:</strong> 580 kg/m³</div>
+        <div class="wood-prop"><strong>Cena/m³:</strong> 25.000–45.000 RSD</div>
+      </div>
+    </div>
+    <div class="section-label" style="margin-top:14pt;">Pločasti materijali</div>
+    <div class="wood-card">
+      <div class="wood-name">Šperploča (Plywood)</div>
+      <div class="wood-badges">
+        <span class="badge badge-medium">Stabilna</span>
+        <span class="badge badge-price-low">Jeftina</span>
+      </div>
+      <p class="wood-desc">Unakrsno lepljeni furniri. Dimenziono stabilna, ne puca, bolje podnosi vlagu od masiva. Osnovni materijal za naprave — sanke, stolove, šablone.</p>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Debljine:</strong> 4, 6, 9, 12, 18, 24 mm</div>
+        <div class="wood-prop"><strong>Kvalitet:</strong> BB/BB za radionicu</div>
+        <div class="wood-prop"><strong>Cena/m²:</strong> 1.500–4.500 RSD (12 mm)</div>
+        <div class="wood-prop"><strong>Lepak:</strong> WBP = vodootporan</div>
+      </div>
+    </div>
+    <div class="wood-card">
+      <div class="wood-name">MDF ploča</div>
+      <div class="wood-badges">
+        <span class="badge badge-medium">Homogena</span>
+        <span class="badge badge-price-low">Jeftina</span>
+      </div>
+      <p class="wood-desc">Fino vlakno presovano smolom. Bez žice — odlično se glođe u detaljima. Ali teška i osetljiva na vlagu. Za šablone i umetke — ne za noseće delove naprava.</p>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Debljine:</strong> 6, 9, 12, 16, 19 mm</div>
+        <div class="wood-prop"><strong>Cena/m²:</strong> 1.000–3.000 RSD</div>
+        <div class="wood-prop"><strong>Pažnja:</strong> bubri na vlazi</div>
+        <div class="wood-prop"><strong>Glodanje:</strong> oštar alat</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič kroz vrste drveta</div>
+</div>
+
+<!-- ============ PAGE 7: UPOREDNA TABELA ============ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Vodič kroz vrste drveta · Poređenje</span>
+    <span class="page-header-num">7</span>
+  </div>
+  <div class="page-content">
+    <h1>Uporedna tabela</h1>
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th>Drvo</th>
+          <th>Tvrdoća</th>
+          <th>Obrada</th>
+          <th>Vlaga</th>
+          <th>Cena</th>
+          <th>Najbolje za</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Hrast</td><td>★★★★</td><td>★★★</td><td>★★★★</td><td>Srednja</td><td>Nameštaj, podovi</td></tr>
+        <tr><td>Bukva</td><td>★★★★</td><td>★★★★</td><td>★★★</td><td>Niska</td><td>Naprave, igračke</td></tr>
+        <tr><td>Jasen</td><td>★★★★</td><td>★★★★</td><td>★★★</td><td>Srednja</td><td>Drške, elastični delovi</td></tr>
+        <tr><td>Orah</td><td>★★★</td><td>★★★★</td><td>★★★★</td><td>Visoka</td><td>Vrhunski nameštaj</td></tr>
+        <tr><td>Trešnja</td><td>★★★</td><td>★★★★</td><td>★★★</td><td>Srednja</td><td>Sitni predmeti</td></tr>
+        <tr><td>Grab</td><td>★★★★★</td><td>★★</td><td>★★★★</td><td>Niska</td><td>Klizne površine</td></tr>
+        <tr><td>Bor</td><td>★★</td><td>★★★★★</td><td>★★</td><td>Najniža</td><td>Naprave, kalupi</td></tr>
+        <tr><td>Smrča</td><td>★</td><td>★★★★★</td><td>★★</td><td>Najniža</td><td>Probni delovi</td></tr>
+        <tr><td>Ariš</td><td>★★★</td><td>★★★★</td><td>★★★★★</td><td>Srednja</td><td>Spoljni delovi</td></tr>
+        <tr><td>Šperploča</td><td>★★★</td><td>★★★★★</td><td>★★★</td><td>Niska</td><td>Sanke, šabloni</td></tr>
+        <tr><td>MDF</td><td>★★</td><td>★★★★★</td><td>★</td><td>Najniža</td><td>Glodani šabloni</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič kroz vrste drveta</div>
+</div>
+
+<!-- ============ PAGE 8: GDE KUPITI ============ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Vodič kroz vrste drveta · Kupovina</span>
+    <span class="page-header-num">8</span>
+  </div>
+  <div class="page-content">
+    <h1>Gde kupiti drvo u Srbiji</h1>
+    <h2>Najčešće mogućnosti</h2>
+    <div class="wood-card">
+      <div class="wood-name">Građevinski marketi (Bauhaus, Leroy Merlin, Home Center)</div>
+      <p class="wood-desc" style="margin-bottom:0;">Bor i smrča u raznim profilima, šperploča, MDF. Pogodno za početnike — drvo je ravno i suvo. Skuplje nego u pilani, ali zgodno. Asortiman lišćara: minimalan.</p>
+    </div>
+    <div class="wood-card">
+      <div class="wood-name">Specijalizovane pilane i stolarije</div>
+      <p class="wood-desc" style="margin-bottom:0;">Najbolji izbor lišćara. Bolje cene, mogućnost sečenja po meri. Traži u krugu od 50 km — Google „pilana + [grad]". Mnogi pilanari prodaju i online.</p>
+    </div>
+    <div class="wood-card">
+      <div class="wood-name">Internet prodavnice drvene građe</div>
+      <p class="wood-desc" style="margin-bottom:0;">Zgodno, dostava na kućnu adresu, zajamčena vlažnost. Pogodno za manje porudžbine. Cene uporedive sa pilanom ili malo više.</p>
+    </div>
+    <div class="wood-card">
+      <div class="wood-name">Lokalni oglasi (KupujemProdajem)</div>
+      <p class="wood-desc" style="margin-bottom:0;">Iznenađujuće dobar izvor — seljaci, baštovani, nasleđe od komšije. Povremeno pravi pronalasci (orah, trešnja, voćkarsko drvo). Ključno: izmeri vlažnost pre kupovine.</p>
+    </div>
+    <div class="info-box" style="margin-top:14pt;">
+      <div class="info-box-title">Šta uvek imati u radionici</div>
+      <p>• <strong>Vlagomer za drvo</strong> (~2.500–5.000 RSD) — ne kupuj naslepo.<br>
+      • <strong>Osnovne zalihe:</strong> 1–2 daske bukve 40 mm, 2–3 daske bora 20 mm, 1 ploča šperploče 12 mm BB/BB.<br>
+      • <strong>Pravilo:</strong> novo drvo ostavi 2–4 nedelje u radionici da se aklimatizuje pre nego što počneš da radiš.</p>
+    </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič kroz vrste drveta</div>
+</div>
+
+<!-- ============ ZAVRŠNA STRANA ============ -->
+<div class="page page-last">
+  <div class="page-header">
+    <span class="page-header-title">Vodič kroz vrste drveta</span>
+    <span class="page-header-num">9</span>
+  </div>
+  <div class="page-content closing">
+    <div class="closing-check">✓</div>
+    <div class="closing-title">Sada znaš šta da izabereš.</div>
+    <p class="closing-p">Pravo drvo je osnova svakog projekta. Sada imaš pregled — tvrdoću, cenu, gde kupiti i za šta je pogodna svaka vrsta.</p>
+    <p class="closing-p">Planovi naprava iz Majstor Naprava uvek ti kažu koje drvo da koristiš. Ovaj vodič ti pomaže da razumeš zašto.</p>
+    <div class="closing-brand">Majstor Naprava · 80 Planova za Radioničke Naprave</div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič kroz vrste drveta</div>
+</div>
+
+</body>
+</html>

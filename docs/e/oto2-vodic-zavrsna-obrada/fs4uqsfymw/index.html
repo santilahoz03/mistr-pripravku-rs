@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Vodič za završnu obradu drveta — Drvo bez grešaka</title>
+<style>
+
+@page { size: 210mm 297mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #F4EFE4; color: #16191C; font-size: 11pt; }
+
+.cover { page-break-after: always; background: #14181C; width: 210mm; height: 297mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 30mm 25mm; }
+.cover-brand { font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: #FFC21A; margin-bottom: 32pt; font-family: 'Courier New', monospace; }
+.cover-border { border: 2px solid #FFC21A; padding: 24pt 32pt; width: 100%; }
+.cover-title { font-size: 26pt; font-weight: 900; color: #FFC21A; letter-spacing: .04em; text-transform: uppercase; line-height: 1.1; margin: 0 0 12pt; }
+.cover-sub { font-size: 12pt; color: #A8B2BA; font-style: italic; margin: 0 0 20pt; }
+.cover-divider { width: 60pt; height: 2px; background: #FFC21A; margin: 20pt auto; }
+.cover-desc { font-size: 10pt; color: #A8B2BA; line-height: 1.6; }
+
+.page { page-break-after: always; width: 210mm; min-height: 297mm; padding: 0; display: flex; flex-direction: column; }
+.page-last { page-break-after: avoid; }
+.page-header { background: #14181C; color: #FFC21A; padding: 8pt 14pt; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+.page-header-title { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; font-family: 'Courier New', monospace; }
+.page-header-num { font-size: 8pt; font-family: 'Courier New', monospace; }
+.page-content { padding: 14pt 16pt; flex: 1; }
+.page-footer { text-align: center; font-size: 7.5pt; color: #7A838A; padding: 6pt 14pt 10pt; font-family: 'Courier New', monospace; border-top: 1px solid #E1D9C8; }
+
+h1 { font-size: 16pt; font-weight: 900; color: #14181C; margin: 0 0 12pt; }
+h2 { font-size: 13pt; font-weight: 700; color: #14181C; margin: 14pt 0 8pt; border-left: 4px solid #FFC21A; padding-left: 8pt; }
+h3 { font-size: 11pt; font-weight: 700; color: #14181C; margin: 10pt 0 5pt; }
+p { font-size: 10.5pt; line-height: 1.65; color: #333A42; margin: 0 0 8pt; }
+ul { margin: 0 0 10pt 0; padding-left: 18pt; }
+ul li { font-size: 10.5pt; line-height: 1.6; color: #333A42; margin-bottom: 4pt; }
+
+.info-box { background: #fff; border: 1px solid #E1D9C8; border-left: 4px solid #FFC21A; border-radius: 6pt; padding: 10pt 14pt; margin: 10pt 0; }
+.info-box-title { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #FFC21A; margin: 0 0 5pt; font-family: 'Courier New', monospace; }
+.info-box p, .info-box ul { margin: 0; font-size: 10pt; }
+
+.tip-box { background: #EBF4FF; border: 1px solid #BDD8F5; border-left: 4px solid #5B9BFF; border-radius: 6pt; padding: 10pt 14pt; margin: 10pt 0; }
+.tip-box-title { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #5B9BFF; margin: 0 0 5pt; font-family: 'Courier New', monospace; }
+.tip-box p { margin: 0; font-size: 10pt; }
+
+.warn-box { background: #FFF8E7; border: 1px solid #FFDC80; border-left: 4px solid #FFC21A; border-radius: 6pt; padding: 10pt 14pt; margin: 10pt 0; }
+.warn-box-title { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #8A6900; margin: 0 0 5pt; font-family: 'Courier New', monospace; }
+.warn-box p { margin: 0; font-size: 10pt; }
+
+.method-card { background: #fff; border: 1px solid #E1D9C8; border-radius: 8pt; padding: 12pt 14pt; margin: 8pt 0; }
+.method-name { font-size: 13pt; font-weight: 700; color: #14181C; margin: 0 0 2pt; }
+.method-tags { display: flex; gap: 5pt; flex-wrap: wrap; margin: 4pt 0 8pt; }
+.tag { font-size: 7.5pt; padding: 2pt 6pt; border-radius: 3pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.tag-easy { background: #D4F7E0; color: #0A6B2E; }
+.tag-mid { background: #FFF3CD; color: #8A6900; }
+.tag-hard { background: #FDECEA; color: #9B2020; }
+.tag-indoor { background: #E8EFF5; color: #2C4A66; }
+.tag-outdoor { background: #E8F5E9; color: #2E7D32; }
+.tag-fast { background: #F0E8FF; color: #5B2D8A; }
+
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 0 0 10pt; }
+.steps li { counter-increment: step; padding: 7pt 10pt 7pt 38pt; position: relative; border-bottom: 1px solid #E1D9C8; font-size: 10.5pt; line-height: 1.6; color: #333A42; }
+.steps li:last-child { border-bottom: none; }
+.steps li::before { content: counter(step); position: absolute; left: 10pt; top: 7pt; background: #FFC21A; color: #14181C; font-size: 9pt; font-weight: 900; width: 20pt; height: 20pt; border-radius: 50%; text-align: center; line-height: 20pt; }
+
+.grit-row { display: flex; align-items: center; gap: 8pt; padding: 5pt 0; border-bottom: 1px solid #E1D9C8; }
+.grit-num { font-size: 11pt; font-weight: 700; color: #5B9BFF; width: 50pt; }
+.grit-desc { font-size: 10pt; color: #4A5259; flex: 1; }
+
+.closing { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 50pt 30pt; flex: 1; }
+.closing-check { font-size: 48pt; margin-bottom: 16pt; }
+.closing-title { font-size: 20pt; font-weight: 900; color: #14181C; margin: 0 0 16pt; }
+.closing-p { font-size: 11pt; color: #4A5259; line-height: 1.65; max-width: 320pt; margin: 0 auto 10pt; }
+.closing-brand { margin-top: 28pt; font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: #FFC21A; font-family: 'Courier New', monospace; }
+
+.section-label { font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #5B9BFF; font-family: 'Courier New', monospace; font-weight: 700; margin: 0 0 8pt; border-bottom: 1px solid #E1D9C8; padding-bottom: 4pt; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-brand">Majstor Naprava · Vodič za završnu obradu</div>
+  <div class="cover-border">
+    <div class="cover-title">Vodič<br>za završnu<br>obradu drveta</div>
+    <div class="cover-sub">Od sirovog drveta do savršene površine</div>
+    <div class="cover-divider"></div>
+    <div class="cover-desc">Brušenje, premazi, ulja, lakovi, vosak — korak po korak.<br>Praktičan vodič za kućnu radionicu.</div>
+  </div>
+</div>
+
+<!-- PAGE 1: UVOD -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Vodič za završnu obradu</span><span class="page-header-num">1</span></div>
+  <div class="page-content">
+    <h1>Završna obrada nije samo estetika</h1>
+    <p>Drvo bez završne obrade upija vlagu, prima mrlje, skuplja se i puca. Pravilna obrada štiti ceo projekat i produžava mu vek za godine ili decenije.</p>
+    <p>Ovaj vodič te vodi od prvog brusnog papira do konačne sjajne ili mat površine — i pomaže ti da izabereš pravi pristup za svaku vrstu projekta.</p>
+    <div class="info-box">
+      <div class="info-box-title">Šta ovaj vodič sadrži</div>
+      <ul>
+        <li>Brušenje korak po korak (granulacija, tehnika, greške)</li>
+        <li>Pregled završnih obrada: ulja, lakovi, vosak, lazure</li>
+        <li>Izbor prave obrade za konkretan projekat</li>
+        <li>Nanošenje: tehnike za svaku metodu</li>
+        <li>Međubrušenje i višeslojna obrada</li>
+        <li>Česte greške i kako ih ispraviti</li>
+        <li>Bezbednost pri radu sa hemijskim sredstvima</li>
+      </ul>
+    </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič za završnu obradu</div>
+</div>
+
+<!-- PAGE 2: BRUŠENJE — GRANULACIJA -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Vodič za završnu obradu · Brušenje</span><span class="page-header-num">2</span></div>
+  <div class="page-content">
+    <h1>Brušenje — osnova svega</h1>
+    <p>Bez pravilnog brušenja ne nastaje dobra površina. Lak ili ulje naglase svaku ogrebotinu i neravninu — ne prikrivaju je.</p>
+    <h2>Skala granulacije</h2>
+    <div class="grit-row"><span class="grit-num">P60–P80</span><span class="grit-desc">Grubo — skida materijal, ravna neravnine, ispravlja greške. Tragovi su uvek vidljivi.</span></div>
+    <div class="grit-row"><span class="grit-num">P100–P120</span><span class="grit-desc">Srednje — standardni početak za gotove površine. Uklanja tragove grubog brušenja.</span></div>
+    <div class="grit-row"><span class="grit-num">P150</span><span class="grit-desc">Fino — standardni kraj za ulja i lazure. Glatka površina bez vidljivih brazdi.</span></div>
+    <div class="grit-row"><span class="grit-num">P180</span><span class="grit-desc">Veoma fino — za lakove i vrste drveta sa izraženim crtežom (orah, trešnja).</span></div>
+    <div class="grit-row"><span class="grit-num">P220–P240</span><span class="grit-desc">Ultra fino — međubrušenje između slojeva laka ili tvrdog ulja.</span></div>
+    <div class="grit-row" style="border:none;"><span class="grit-num">P320+</span><span class="grit-desc">Poliranje — završna obrada lakova. Standardno se ne koristi za ulja.</span></div>
+    <div class="tip-box">
+      <div class="tip-box-title">Osnovno pravilo</div>
+      <p>Nikada ne preskači više od jednog stepena granulacije (P80 → P120 → P180). Preskočiti sa P80 na P180 ne funkcioniše — grube brazde od P80 samo prikrivaš, a lak ih zatim ističe.</p>
+    </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič za završnu obradu</div>
+</div>
+
+<!-- PAGE 3: TEHNIKA BRUŠENJA -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Vodič za završnu obradu · Tehnika brušenja</span><span class="page-header-num">3</span></div>
+  <div class="page-content">
+    <h1>Tehnika brušenja</h1>
+    <h2>Ručno brušenje</h2>
+    <p>Uvek brusi u smeru vlakana drveta. Popreko brusi samo kod P80–P100 za brzo ravnanje, a zatim odmah pređi na smer vlakana. Koristi blok — komad plute ili plastike ispod brusnog papira sprečava neravnomeran pritisak prstiju.</p>
+    <h2>Ekscentrična brusilica (ROS)</h2>
+    <p>Najbolji izbor za velike površine. Brusilica sama sprečava stvaranje šare — pomeraj je polako po površini bez pritiska. Što je kretanje sporije, rezultat je bolji. Uvek završi P150 ili P180 ručno u smeru vlakana.</p>
+    <div class="info-box">
+      <div class="info-box-title">Postupak korak po korak</div>
+      <ol style="margin:0;padding-left:16pt;font-size:10pt;line-height:1.7;">
+        <li>Počni sa P100 ili P120 (za novo obrađeno drvo)</li>
+        <li>Pređi na P150 u smeru vlakana</li>
+        <li>Obriši krpom (ukloni prašinu)</li>
+        <li>Nakvasi sunđerom — drvo će se „podići" (otvaraju se vlakna)</li>
+        <li>Nakon sušenja lagano P180 u smeru vlakana</li>
+        <li>Obriši čistom krpom ili komprimovanim vazduhom</li>
+        <li>Nanesi prvi sloj završne obrade</li>
+      </ol>
+    </div>
+    <div class="warn-box">
+      <div class="warn-box-title">Pažnja — dizanje vlakana drveta</div>
+      <p>Nakon kvašenja sunđerom drvo mora POTPUNO da se osuši (min. 1 sat) pre nego što naneseš završnu obradu. Vlažno drvo ispod laka = zagarantovani problemi.</p>
+    </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič za završnu obradu</div>
+</div>
+
+<!-- PAGE 4: ULJA -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Vodič za završnu obradu · Ulja</span><span class="page-header-num">4</span></div>
+  <div class="page-content">
+    <h1>Završna obrada uljima</h1>
+    <div class="method-card">
+      <div class="method-name">Laneno ulje (sirovo i kuvano)</div>
+      <div class="method-tags"><span class="tag tag-easy">Lako</span><span class="tag tag-indoor">Enterijer</span></div>
+      <p>Najprirodnija varijanta. Duboko prodire u drvo, ističe prirodni crtež. Sirovo ulje se suši veoma sporo (danima). Kuvano se suši do 24 sata. Rezultat: mat prirodan izgled.</p>
+      <p><strong>Nanošenje:</strong> nanesi krpom ili četkom, ostavi 15–20 minuta da upije, obriši višak. Ponovi 3–5× sa vremenom sušenja između slojeva.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-name">Tvrdo ulje sa voskom (Osmo, Rubio, Bona)</div>
+      <div class="method-tags"><span class="tag tag-mid">Srednje</span><span class="tag tag-indoor">Enterijer</span></div>
+      <p>Kombinuje prodiranje ulja sa zaštitom voska. Otporno na vodu i mrlje, lako se popravlja. Standard za podove i nameštaj. Skupo, ali traje godinama.</p>
+      <p><strong>Nanošenje:</strong> tanak sloj pokretom krpe u smeru vlakana, višak obrisati u roku od 30 minuta. Posle 24 sata drugi sloj ili međubrušenje P220.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-name">Tikovo ulje i ulja za eksterijer</div>
+      <div class="method-tags"><span class="tag tag-easy">Lako</span><span class="tag tag-outdoor">Eksterijer</span></div>
+      <p>Posebno formulisana za spoljnu upotrebu — terase, baštenski nameštaj. Sadrži UV filtere. Nanosi se jednostavno, ali zahteva godišnju obnovu.</p>
+    </div>
+    <div class="warn-box">
+      <div class="warn-box-title">Bezbednost — krpe sa uljem</div>
+      <p>Krpe sa uljem mogu da se samozapale! Posle upotrebe ih raširi na ravnoj površini ili ubaci u posudu sa vodom. Nikada ne čuvaj zgužvane u zatvorenoj posudi.</p>
+    </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič za završnu obradu</div>
+</div>
+
+<!-- PAGE 5: LAKOVI -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Vodič za završnu obradu · Lakovi</span><span class="page-header-num">5</span></div>
+  <div class="page-content">
+    <h1>Lakovi i prozirni premazi</h1>
+    <div class="method-card">
+      <div class="method-name">Lak na vodenoj bazi (akrilni)</div>
+      <div class="method-tags"><span class="tag tag-easy">Lako</span><span class="tag tag-fast">Brzo sušenje</span><span class="tag tag-indoor">Enterijer</span></div>
+      <p>Brzo sušenje (1–2 sata), slab miris, lako čišćenje. Ne stvara tako dubok sjaj kao klasični lakovi. Idealan za početnike i enterijerski nameštaj.</p>
+      <p><strong>Nanošenje:</strong> četkom ili valjkom. Brušenje (P220) posle svakog sloja. Min. 3 sloja za otporan sloj.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-name">Poliuretanski lak (PU)</div>
+      <div class="method-tags"><span class="tag tag-mid">Srednje</span><span class="tag tag-indoor">Enterijer</span><span class="tag tag-outdoor">Eksterijer</span></div>
+      <p>Najotporniji zaštitni sloj. Tvrd, hemijski otporan, dug vek trajanja. Miris, duže sušenje (4–8 sati), neophodno provetravanje. Za podove, kuhinjske ploče, radne površine.</p>
+      <p><strong>Nanošenje:</strong> četka ili prskalica. Međubrušenje P220 posle svakog sloja. Minimalno 2–3 sloja.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-name">Šelak (French polish)</div>
+      <div class="method-tags"><span class="tag tag-hard">Zahtevno</span><span class="tag tag-indoor">Samo enterijer</span></div>
+      <p>Prirodna smola. Lep dubinski sjaj, ali osetljiv na vodu i alkohol. Za dekorativne komade i restauraciju. Nanosi se posebnim tamponom kružnim pokretima.</p>
+    </div>
+    <div class="tip-box">
+      <div class="tip-box-title">Četka ili prskalica?</div>
+      <p>Za kućnu radionicu: kvalitetna sintetička četka je dovoljna za 90 % poslova. Prskalica daje ravnomerniji rezultat, ali zahteva više pripreme (maskiranje) i prakse.</p>
+    </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič za završnu obradu</div>
+</div>
+
+<!-- PAGE 6: VOSAK, LAZURE, MORILKE -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Vodič za završnu obradu · Vosak, lazure</span><span class="page-header-num">6</span></div>
+  <div class="page-content">
+    <div class="section-label">Ostale završne obrade</div>
+    <div class="method-card">
+      <div class="method-name">Voskiranje (pčelinji vosak, karnauba vosak)</div>
+      <div class="method-tags"><span class="tag tag-easy">Lako</span><span class="tag tag-indoor">Enterijer</span></div>
+      <p>Prirodna zaštita, lep mat sjaj. Pogodno za klizne površine naprava (vođice, sanke). Za dekorativne komade. Niska otpornost na vlagu i temperaturu — nepogodno za kuhinjske ploče.</p>
+      <p><strong>Nanošenje:</strong> krpom utrljati u smeru vlakana, ostaviti da upije 10–15 minuta, ispolirati čistom krpom.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-name">Lazura (pigmentirana ili prozirna)</div>
+      <div class="method-tags"><span class="tag tag-easy">Lako</span><span class="tag tag-outdoor">Eksterijer i enterijer</span></div>
+      <p>Prodire u drvo i ostavlja pigment — čuva crtež, dodaje nijansu. Za spoljnu i unutrašnju upotrebu. Najlakši način da promeniš boju bez prikrivanja crteža.</p>
+      <p><strong>Nanošenje:</strong> četka ili sunđer. Višak uvek obrisati — mrlje na kraju poteza izgledaju ružno.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-name">Morilka (na vodenoj ili alkoholnoj bazi)</div>
+      <div class="method-tags"><span class="tag tag-mid">Srednje</span><span class="tag tag-indoor">Enterijer</span></div>
+      <p>Boji drvo bez prikrivanja crteža. Morilka na vodenoj bazi podiže vlakna — brušenje P220 nakon sušenja. Alkoholna se brzo suši, manje podiže vlakna. Posle morenja uvek dodati zaštitni sloj (lak ili ulje).</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Kombinacije obrada</div>
+      <p>Morilka + lak = boja sa maksimalnom zaštitom.<br>
+      Morilka + ulje = boja sa prirodnim izgledom.<br>
+      Ulje + vosak = maksimum prirodnosti, minimum zaštite.<br>
+      PU lak = maksimum zaštite, manje prirodnosti.</p>
+    </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič za završnu obradu</div>
+</div>
+
+<!-- PAGE 7: IZBOR ZA PROJEKAT -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Vodič za završnu obradu · Izbor</span><span class="page-header-num">7</span></div>
+  <div class="page-content">
+    <h1>Koju obradu izabrati za svoj projekat?</h1>
+    <div class="info-box">
+      <div class="info-box-title">Kuhinjska ploča / radna površina</div>
+      <p>→ <strong>Tvrdo ulje sa voskom</strong> (Osmo 3032) ili <strong>PU lak</strong>. Zahteva otpornost na vodu, toplotu i mrlje. Ulje se lakše popravlja (dodati sloj); lak traje duže.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Nameštaj u enterijeru</div>
+      <p>→ <strong>Laneno ulje</strong> ili <strong>tvrdo ulje sa voskom</strong> za prirodan izgled. <strong>Akrilni lak</strong> za više zaštite. Za tamno drvo (orah) — ulje samo po sebi je dovoljno.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Baštenski nameštaj / spoljni delovi</div>
+      <p>→ <strong>Tikovo ulje</strong> ili <strong>lazura sa UV filterom</strong>. Obnavljati svake godine ili dve. Bez zaštitnog sloja drvo napolju posivi za 1–2 godine.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Naprave i alat u radionici</div>
+      <p>→ <strong>Vosak</strong> na klizne površine (sanke, vođice). <strong>Laneno ulje</strong> na drške i nasadne delove. Naprave za preciznost ne trebaju lep izgled — trebaju da klize.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Drvene igračke i dečiji predmeti</div>
+      <p>→ <strong>SAMO netoksične obrade</strong> — laneno ulje, pčelinji vosak ili sertifikovana dečija ulja. Nikakvi lakovi sa rastvaračima.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Dekorativni komadi</div>
+      <p>→ Morilka + lak za boju i zaštitu. Ili šelak za maksimalnu dubinu. Zavisi od preferencije — mat ili sjajno?</p>
+    </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič za završnu obradu</div>
+</div>
+
+<!-- PAGE 8: GREŠKE -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Vodič za završnu obradu · Greške i ispravke</span><span class="page-header-num">8</span></div>
+  <div class="page-content">
+    <h1>Česte greške i kako ih ispraviti</h1>
+    <h2>Problemi sa lakom</h2>
+    <div class="method-card" style="margin-bottom:8pt;">
+      <div class="method-name" style="font-size:11pt;">Vazdušni mehurići u laku</div>
+      <p style="margin:0;font-size:10pt;color:#4A5259;"><strong>Uzrok:</strong> Prebrzo nanošenje ili je lak previše mešan.<br><strong>Ispravka:</strong> Nakon sušenja lagano P320, nanesi novi sloj sporije i sa manjim pritiskom.</p>
+    </div>
+    <div class="method-card" style="margin-bottom:8pt;">
+      <div class="method-name" style="font-size:11pt;">Prašina u laku</div>
+      <p style="margin:0;font-size:10pt;color:#4A5259;"><strong>Uzrok:</strong> Radionica nije bila dovoljno čista. Prašina se taložila dok se lak sušio.<br><strong>Ispravka:</strong> Nakon sušenja lagano P320–P400, novi sloj u čistijem okruženju ili napolju.</p>
+    </div>
+    <div class="method-card" style="margin-bottom:8pt;">
+      <div class="method-name" style="font-size:11pt;">Lak se ljušti</div>
+      <p style="margin:0;font-size:10pt;color:#4A5259;"><strong>Uzrok:</strong> Drvo nije bilo suvo ili je bilo zaprljano (mast, ulje sa ruku).<br><strong>Ispravka:</strong> Prebrusiti do golog drveta, odmastiti acetonom, ponovo naneti.</p>
+    </div>
+    <h2>Problemi sa uljem</h2>
+    <div class="method-card" style="margin-bottom:8pt;">
+      <div class="method-name" style="font-size:11pt;">Ulje se ne suši / lepljivost</div>
+      <p style="margin:0;font-size:10pt;color:#4A5259;"><strong>Uzrok:</strong> Previše debeo sloj, niska temperatura ili višak ulja na površini.<br><strong>Ispravka:</strong> Obrisati višak krpom nakvašenom mineralnim terpentinom, ostaviti da se osuši.</p>
+    </div>
+    <div class="tip-box" style="margin-top:12pt;">
+      <div class="tip-box-title">Opšte pravilo</div>
+      <p>90 % problema sa završnom obradom izazivaju: prljavo ili vlažno drvo, predebeo sloj ili nedovoljna priprema brušenjem. Proveri ove tri stvari i rezultati će se dramatično poboljšati.</p>
+    </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič za završnu obradu</div>
+</div>
+
+<!-- PAGE 9: SLOJEVI I MEĐUBRUŠENJE -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Vodič za završnu obradu · Slojevi</span><span class="page-header-num">9</span></div>
+  <div class="page-content">
+    <h1>Višeslojna obrada — kako se radi</h1>
+    <p>Jedan sloj nikada nije dovoljan za punu zaštitu. Svaki sloj je tanak — više slojeva = jača zaštita i dublji rezultat.</p>
+    <h2>Međubrušenje</h2>
+    <p>Između svakog sloja laka ili tvrdog ulja potrebno je fino međubrušenje. Cilj: ukloniti zrnca prašine, vazdušne mehuriće i neravnine od nanošenja — ne skinuti sloj.</p>
+    <div class="info-box">
+      <div class="info-box-title">Međubrušenje — granulacija</div>
+      <p>Lak na vodenoj bazi: P220 ili P240<br>
+      PU lak: P220–P320<br>
+      Tvrdo ulje sa voskom: P220–P280<br>
+      Prirodno ulje: međubrušenje nije neophodno</p>
+    </div>
+    <h2>Tipičan postupak za nameštaj (lak)</h2>
+    <ol class="steps">
+      <li>Brušenje do P150, podizanje vlakana sunđerom, sušenje, P180</li>
+      <li>1. sloj laka — razređen 10 % vode ili terpentina (zavisno od vrste)</li>
+      <li>Sušenje (prema proizvođaču), P220 — lagano, bez pritiska</li>
+      <li>2. sloj laka — normalna gustina</li>
+      <li>Sušenje, međubrušenje P240</li>
+      <li>3. sloj laka — završni, tanak</li>
+      <li>Nakon potpunog sušenja (24–48 h): P320 ili tanak vosak za završni sjaj</li>
+    </ol>
+    <div class="tip-box">
+      <div class="tip-box-title">Razređivanje prvog sloja</div>
+      <p>Razređen prvi sloj bolje prodire u drvo i služi kao osnova. Redi sloj = manje mehurića, bolje prianjanje za sledeće slojeve.</p>
+    </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič za završnu obradu</div>
+</div>
+
+<!-- PAGE 10: BEZBEDNOST + ZAVRŠETAK -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Vodič za završnu obradu · Bezbednost</span><span class="page-header-num">10</span></div>
+  <div class="page-content">
+    <h1>Bezbednost pri radu sa hemijom</h1>
+    <div class="warn-box">
+      <div class="warn-box-title">Krpe sa uljem — rizik od požara</div>
+      <p>Krpe natopljene uljem ili tvrdim voskom-uljem mogu spontano da se zapale ako su zgužvane. Uvek: raširi ih na ravnoj površini ili ubaci zgužvane u posudu sa vodom sa poklopcem. Nakon sušenja bezbedno je baciti.</p>
+    </div>
+    <div class="warn-box">
+      <div class="warn-box-title">Lakovi i rastvarači</div>
+      <p>Raditi u dobro provetrenom prostoru. Zaštitna maska sa filterom za organske pare. Bez otvorenog plamena u blizini.</p>
+    </div>
+    <div class="info-box" style="margin-top:14pt;">
+      <div class="info-box-title">Osnovni set za završnu obradu</div>
+      <p>• Brusni papiri P120, P150, P180, P220<br>
+      • Blok za brusni papir<br>
+      • Čiste pamučne krpe (ne sintetičke)<br>
+      • Kvalitetna sintetička četka (kvalitet odgovara ceni)<br>
+      • Tvrdo ulje sa voskom ili laneno ulje<br>
+      • Akrilni lak za univerzalan rad<br>
+      • Vosak za klizne površine naprava</p>
+    </div>
+    <div class="closing" style="padding:20pt 0 0;">
+      <div class="closing-check">✓</div>
+      <div class="closing-title">Sada znaš šta da radiš.</div>
+      <p class="closing-p">Pravilna završna obrada od prosečnog projekta pravi projekat na koji si ponosan. Planovi iz Majstor Naprava uvek ti kažu koju obradu preporučujemo.</p>
+      <div class="closing-brand">Majstor Naprava · 80 Planova za Radioničke Naprave</div>
+    </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Vodič za završnu obradu</div>
+</div>
+
+</body>
+</html>

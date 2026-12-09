@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Stolarski rečnik — 150 pojmova SR/EN/DE</title>
+<style>
+@page { size: 210mm 297mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #F4EFE4; color: #16191C; font-size: 11pt; }
+
+/* ---- COVER ---- */
+.cover {
+  page-break-after: always;
+  background: #14181C;
+  width: 210mm;
+  height: 297mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30mm 25mm;
+}
+.cover-brand { font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: #FFC21A; margin-bottom: 32pt; font-family: 'Courier New', monospace; }
+.cover-border { border: 2px solid #FFC21A; padding: 24pt 32pt; width: 100%; }
+.cover-title { font-size: 32pt; font-weight: 900; color: #FFC21A; letter-spacing: .05em; text-transform: uppercase; line-height: 1.1; margin: 0 0 12pt; }
+.cover-sub { font-size: 14pt; color: #A8B2BA; font-style: italic; margin: 0 0 20pt; }
+.cover-divider { width: 60pt; height: 2px; background: #FFC21A; margin: 20pt auto; }
+.cover-desc { font-size: 10pt; color: #A8B2BA; line-height: 1.6; }
+
+/* ---- INNER PAGES ---- */
+.page {
+  page-break-after: always;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.page-header {
+  background: #14181C;
+  color: #FFC21A;
+  padding: 8pt 14pt;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+.page-header-title { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; font-family: 'Courier New', monospace; }
+.page-header-num { font-size: 8pt; font-family: 'Courier New', monospace; }
+.page-content { padding: 12pt 14pt; flex: 1; }
+.page-footer { text-align: center; font-size: 7.5pt; color: #7A838A; padding: 6pt 14pt 10pt; font-family: 'Courier New', monospace; border-top: 1px solid #E1D9C8; }
+
+/* ---- INTRO PAGE ---- */
+.intro-heading { font-size: 16pt; font-weight: 900; color: #14181C; margin: 0 0 14pt; }
+.intro-p { font-size: 10.5pt; line-height: 1.65; color: #4A5259; margin: 0 0 10pt; }
+.intro-box { background: #fff; border: 1px solid #E1D9C8; border-left: 4px solid #FFC21A; border-radius: 6pt; padding: 10pt 14pt; margin: 16pt 0; }
+.intro-box-title { font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #FFC21A; margin: 0 0 6pt; font-family: 'Courier New', monospace; }
+.cols-row { display: flex; gap: 10pt; margin-top: 8pt; }
+.col-badge { flex: 1; background: #14181C; color: #FFC21A; border-radius: 6pt; padding: 8pt 10pt; text-align: center; font-size: 9pt; font-weight: 700; letter-spacing: .08em; }
+
+/* ---- DICTIONARY TABLE ---- */
+.dict-table { width: 100%; border-collapse: collapse; }
+.dict-table thead tr { background: #1B2126; }
+.dict-table thead th { color: #FFC21A; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; padding: 7pt 8pt; text-align: left; font-family: 'Courier New', monospace; border-bottom: 2px solid #FFC21A; }
+.dict-table thead th:first-child { width: 7%; text-align: center; }
+.dict-table thead th:nth-child(2) { width: 31%; }
+.dict-table thead th:nth-child(3) { width: 31%; }
+.dict-table thead th:last-child { width: 31%; }
+.dict-table tbody tr:nth-child(odd)  { background: #F4EFE4; }
+.dict-table tbody tr:nth-child(even) { background: #fff; }
+.dict-table tbody td { padding: 9pt 8pt; border-bottom: 1px solid #E1D9C8; vertical-align: top; line-height: 1.35; }
+.dict-table tbody td:first-child { font-size: 8pt; color: #5B9BFF; font-family: 'Courier New', monospace; text-align: center; font-weight: 700; padding-top: 11pt; }
+.dict-table tbody td:nth-child(2) { font-weight: 700; font-size: 10.5pt; color: #16191C; }
+.dict-table tbody td:nth-child(3) { font-size: 10pt; color: #4A5259; }
+.dict-table tbody td:last-child { font-size: 10pt; color: #4A5259; font-style: italic; }
+
+/* ---- SECTION LABEL ---- */
+.section-label { font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #5B9BFF; font-family: 'Courier New', monospace; font-weight: 700; margin: 0 0 8pt; border-bottom: 1px solid #E1D9C8; padding-bottom: 4pt; }
+
+/* ---- CLOSING PAGE ---- */
+.closing { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 50pt 30pt; flex: 1; }
+.closing-check { font-size: 48pt; margin-bottom: 16pt; }
+.closing-title { font-size: 20pt; font-weight: 900; color: #14181C; margin: 0 0 16pt; }
+.closing-p { font-size: 11pt; color: #4A5259; line-height: 1.65; max-width: 320pt; margin: 0 auto 10pt; }
+.closing-brand { margin-top: 28pt; font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: #FFC21A; font-family: 'Courier New', monospace; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="cover-brand">Majstor Naprava · Referentni priručnik</div>
+  <div class="cover-border">
+    <div class="cover-title">Stolarski<br>Rečnik</div>
+    <div class="cover-sub">150 pojmova SR / EN / DE</div>
+    <div class="cover-divider"></div>
+    <div class="cover-desc">Stolarski i tesarski izrazi na srpskom, engleskom i nemačkom.<br>Za rad sa engleskim forumima i nemačkim internet prodavnicama.</div>
+  </div>
+</div>
+
+<!-- ============ INTRO ============ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">1</span>
+  </div>
+  <div class="page-content">
+    <div class="intro-heading">Kako se koristi ovaj rečnik</div>
+    <p class="intro-p">Ovaj rečnik sadrži 150 stolarskih i tesarskih pojmova. Svaki izraz je naveden na tri jezika: srpski, engleski i nemački.</p>
+    <p class="intro-p">Naišao si na engleski termin u uputstvu sa stranog foruma ili na nemački izraz u internet prodavnici alata? Pronađi srpski izraz, pogledaj drugu ili treću kolonu — i znaš šta da tražiš.</p>
+    <div class="intro-box">
+      <div class="intro-box-title">Redosled kolona</div>
+      <div class="cols-row">
+        <div class="col-badge">SRPSKI</div>
+        <div class="col-badge">ENGLISH</div>
+        <div class="col-badge">DEUTSCH</div>
+      </div>
+    </div>
+    <p class="intro-p">Pojmovi su podeljeni u tematske grupe: <strong>alati</strong>, <strong>naprave (jigs)</strong>, <strong>spojevi</strong>, <strong>materijali</strong>, <strong>obrada</strong>, <strong>završna obrada</strong>, <strong>svojstva drveta</strong>, <strong>merenje</strong>, <strong>bezbednost</strong> i <strong>pojmovi iz crteža</strong>.</p>
+    <p class="intro-p">Brojevi pojmova (001–150) idu redom. Brojevi strana su u gornjem desnom uglu svake strane.</p>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- ============ DICTIONARY PAGES ============ -->
+
+<!-- Page 2: 001–006 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">2</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Osnovni alati / Basic tools / Grundwerkzeuge</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>001</td><td>Ručna testera</td><td>Handsaw</td><td>Handsäge</td></tr>
+        <tr><td>002</td><td>Ručna kružna testera</td><td>Circular saw</td><td>Handkreissäge</td></tr>
+        <tr><td>003</td><td>Stona kružna testera</td><td>Table saw</td><td>Tischkreissäge</td></tr>
+        <tr><td>004</td><td>Ubodna testera</td><td>Jigsaw</td><td>Stichsäge</td></tr>
+        <tr><td>005</td><td>Ručna glodalica</td><td>Router</td><td>Oberfräse</td></tr>
+        <tr><td>006</td><td>Bušilica</td><td>Drill</td><td>Bohrmaschine</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 3: 007–012 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">3</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Alati (nastavak) / Tools continued / Werkzeuge (Fortsetzung)</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>007</td><td>Stubna bušilica</td><td>Drill press</td><td>Säulenbohrmaschine</td></tr>
+        <tr><td>008</td><td>Dleto</td><td>Chisel</td><td>Stemmeisen</td></tr>
+        <tr><td>009</td><td>Ručno rende</td><td>Hand plane</td><td>Hobel</td></tr>
+        <tr><td>010</td><td>Rašpa</td><td>Rasp</td><td>Raspel</td></tr>
+        <tr><td>011</td><td>Stega</td><td>Clamp</td><td>Zwinge</td></tr>
+        <tr><td>012</td><td>Kosa testera</td><td>Miter saw</td><td>Gehrungssäge</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 4: 013–018 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">4</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Alati i merenje / Tools &amp; measuring / Werkzeuge und Messen</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>013</td><td>Tračna testera</td><td>Band saw</td><td>Bandsäge</td></tr>
+        <tr><td>014</td><td>Brusilica</td><td>Sander</td><td>Schleifer</td></tr>
+        <tr><td>015</td><td>Pomično merilo (šubler)</td><td>Vernier caliper</td><td>Schieblehre</td></tr>
+        <tr><td>016</td><td>Kombinovani ugaonik</td><td>Combination square</td><td>Winkellineal</td></tr>
+        <tr><td>017</td><td>Sklopivi metar</td><td>Folding rule</td><td>Gliedermaßstab</td></tr>
+        <tr><td>018</td><td>Ugaomer</td><td>Bevel gauge</td><td>Winkelmesser</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 5: 019–024 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">5</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Naprave / Jigs &amp; fixtures / Vorrichtungen</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>019</td><td>Vođica (vodeća šina)</td><td>Guide rail</td><td>Führungsschiene</td></tr>
+        <tr><td>020</td><td>Sanke za poprečne rezove</td><td>Crosscut sled</td><td>Querschnittschlitten</td></tr>
+        <tr><td>021</td><td>Graničnik za dužinu</td><td>Stop block</td><td>Längenanschlag</td></tr>
+        <tr><td>022</td><td>Naprava za moždanike</td><td>Doweling jig</td><td>Dübellehre</td></tr>
+        <tr><td>023</td><td>Glodalički sto</td><td>Router table</td><td>Frästisch</td></tr>
+        <tr><td>024</td><td>Klinasta stega</td><td>Wedge clamp</td><td>Keilklemme</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 6: 025–030 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">6</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Naprave (nastavak) / Jigs continued / Vorrichtungen (Fortsetzung)</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>025</td><td>Bubnjasta brusilica</td><td>Drum sander</td><td>Trommelsschleifer</td></tr>
+        <tr><td>026</td><td>Naprava za krugove</td><td>Circle jig</td><td>Kreisfräs-Vorrichtung</td></tr>
+        <tr><td>027</td><td>Naprava za zupčaste spojeve</td><td>Box joint jig</td><td>Fingergelenk-Vorrichtung</td></tr>
+        <tr><td>028</td><td>Naprava za ravnanje glodalicom</td><td>Flattening jig</td><td>Planierfräs-Vorrichtung</td></tr>
+        <tr><td>029</td><td>Naprava za džepne rupe</td><td>Pocket hole jig</td><td>Taschenloch-Vorrichtung</td></tr>
+        <tr><td>030</td><td>Šablon za lastin rep</td><td>Dovetail template</td><td>Schwalbenschwanz-Schablone</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 7: 031–036 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">7</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Spojevi / Wood joints / Holzverbindungen</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>031</td><td>Spoj na moždanike</td><td>Dowel joint</td><td>Dübelverbindung</td></tr>
+        <tr><td>032</td><td>Zupčasti spoj</td><td>Box joint</td><td>Fingerverbindung</td></tr>
+        <tr><td>033</td><td>Spoj lastin rep</td><td>Dovetail joint</td><td>Schwalbenschwanzverbindung</td></tr>
+        <tr><td>034</td><td>Čeoni spoj</td><td>Butt joint</td><td>Stumpfstoß</td></tr>
+        <tr><td>035</td><td>Spoj džepnim rupama</td><td>Pocket hole joint</td><td>Taschenlochverbindung</td></tr>
+        <tr><td>036</td><td>Spoj lamelama</td><td>Biscuit joint</td><td>Lamellenverbindung</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 8: 037–042 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">8</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Spojevi i materijali / Joints &amp; materials / Verbindungen und Materialien</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>037</td><td>Pero i žleb</td><td>Tongue and groove</td><td>Nut und Feder</td></tr>
+        <tr><td>038</td><td>Čep i ležište</td><td>Tenon and mortise</td><td>Zapfen und Zapfenloch</td></tr>
+        <tr><td>039</td><td>Preklopni spoj</td><td>Lap joint</td><td>Überlappungsverbindung</td></tr>
+        <tr><td>040</td><td>Ugaoni spoj</td><td>Corner joint</td><td>Eckverbindung</td></tr>
+        <tr><td>041</td><td>Šperploča</td><td>Plywood</td><td>Sperrholz</td></tr>
+        <tr><td>042</td><td>MDF ploča</td><td>MDF board</td><td>MDF-Platte</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 9: 043–048 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">9</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Materijali — vrste drveta / Wood species / Holzarten</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>043</td><td>Masivno drvo</td><td>Solid wood</td><td>Massivholz</td></tr>
+        <tr><td>044</td><td>Hrast</td><td>Oak</td><td>Eiche</td></tr>
+        <tr><td>045</td><td>Bukva</td><td>Beech</td><td>Buche</td></tr>
+        <tr><td>046</td><td>Bor</td><td>Pine</td><td>Kiefer</td></tr>
+        <tr><td>047</td><td>Smrča</td><td>Spruce</td><td>Fichte</td></tr>
+        <tr><td>048</td><td>Jasen</td><td>Ash</td><td>Esche</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 10: 049–054 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">10</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Materijali i spojni elementi / Materials &amp; fasteners / Materialien und Verbindungselemente</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>049</td><td>Trešnja</td><td>Cherry</td><td>Kirsche</td></tr>
+        <tr><td>050</td><td>Orah</td><td>Walnut</td><td>Walnuss</td></tr>
+        <tr><td>051</td><td>Ekser</td><td>Nail</td><td>Nagel</td></tr>
+        <tr><td>052</td><td>Zavrtanj</td><td>Screw</td><td>Schraube</td></tr>
+        <tr><td>053</td><td>Moždanik</td><td>Dowel</td><td>Dübel</td></tr>
+        <tr><td>054</td><td>Okov</td><td>Hardware fittings</td><td>Beschläge</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 11: 055–060 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">11</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Mere i crteži / Dimensions &amp; drawings / Maße und Zeichnungen</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>055</td><td>Dužina</td><td>Length</td><td>Länge</td></tr>
+        <tr><td>056</td><td>Širina</td><td>Width</td><td>Breite</td></tr>
+        <tr><td>057</td><td>Visina</td><td>Height</td><td>Höhe</td></tr>
+        <tr><td>058</td><td>Debljina</td><td>Thickness</td><td>Stärke</td></tr>
+        <tr><td>059</td><td>Prečnik</td><td>Diameter</td><td>Durchmesser</td></tr>
+        <tr><td>060</td><td>Tolerancija</td><td>Tolerance</td><td>Toleranz</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 12: 061–066 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">12</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Mere i rezovi / Dimensions &amp; cuts / Maße und Schnitte</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>061</td><td>Paralelnost</td><td>Parallelism</td><td>Parallelität</td></tr>
+        <tr><td>062</td><td>Poprečni rez</td><td>Crosscut</td><td>Querschnitt</td></tr>
+        <tr><td>063</td><td>Podužni rez</td><td>Rip cut</td><td>Längsschnitt</td></tr>
+        <tr><td>064</td><td>Kosi rez</td><td>Miter cut</td><td>Gehrungsschnitt</td></tr>
+        <tr><td>065</td><td>Konusni rez</td><td>Taper cut</td><td>Verjüngungsschnitt</td></tr>
+        <tr><td>066</td><td>Izrez po radijusu</td><td>Radius cut</td><td>Radiusschnitt</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 13: 067–072 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">13</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Obrada / Woodworking operations / Holzbearbeitungsvorgänge</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>067</td><td>Rendisanje</td><td>Planing</td><td>Hobeln</td></tr>
+        <tr><td>068</td><td>Glodanje</td><td>Routing</td><td>Fräsen</td></tr>
+        <tr><td>069</td><td>Brušenje</td><td>Sanding</td><td>Schleifen</td></tr>
+        <tr><td>070</td><td>Bušenje</td><td>Drilling</td><td>Bohren</td></tr>
+        <tr><td>071</td><td>Lepljenje</td><td>Gluing</td><td>Leimen</td></tr>
+        <tr><td>072</td><td>Stezanje</td><td>Clamping</td><td>Einspannen</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 14: 073–078 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">14</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Završna obrada / Surface treatment / Oberflächenbehandlung</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>073</td><td>Lakiranje</td><td>Varnishing</td><td>Lackieren</td></tr>
+        <tr><td>074</td><td>Premazivanje uljem</td><td>Oiling</td><td>Einölen</td></tr>
+        <tr><td>075</td><td>Lazura</td><td>Wood stain</td><td>Lasur</td></tr>
+        <tr><td>076</td><td>Osnovni premaz</td><td>Primer</td><td>Grundierung</td></tr>
+        <tr><td>077</td><td>Brusni papir</td><td>Sandpaper</td><td>Schleifpapier</td></tr>
+        <tr><td>078</td><td>Granulacija</td><td>Grit</td><td>Körnung</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 15: 079–084 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">15</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Završna obrada (nastavak) / Surface treatment continued / Oberflächenbehandlung (Fortsetzung)</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>079</td><td>Međubrušenje</td><td>Intermediate sanding</td><td>Zwischenschliff</td></tr>
+        <tr><td>080</td><td>Vosak</td><td>Wax</td><td>Wachs</td></tr>
+        <tr><td>081</td><td>Tvrdo ulje</td><td>Hard oil</td><td>Hartwachs-Öl</td></tr>
+        <tr><td>082</td><td>Lak sa mehurićima</td><td>Bubbled varnish</td><td>Aufgeblähter Lack</td></tr>
+        <tr><td>083</td><td>Pucanje laka</td><td>Cracked varnish</td><td>Gerissener Lack</td></tr>
+        <tr><td>084</td><td>Porozna površina</td><td>Porous surface</td><td>Poröse Oberfläche</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 16: 085–090 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">16</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Svojstva drveta / Wood properties / Holzeigenschaften</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>085</td><td>Vlažnost</td><td>Moisture</td><td>Feuchtigkeit</td></tr>
+        <tr><td>086</td><td>Skupljanje</td><td>Shrinkage</td><td>Schwindung</td></tr>
+        <tr><td>087</td><td>Bubrenje</td><td>Swelling</td><td>Quellung</td></tr>
+        <tr><td>088</td><td>Tvrdoća</td><td>Hardness</td><td>Härte</td></tr>
+        <tr><td>089</td><td>Prirodno sušeno</td><td>Air-dried</td><td>Luftgetrocknet</td></tr>
+        <tr><td>090</td><td>Komorno sušenje</td><td>Kiln-dried</td><td>Kammergetrocknet</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 17: 091–096 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">17</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Mane i delovi ploče / Wood defects &amp; board parts / Holzfehler und Plattenteile</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>091</td><td>Kvrga</td><td>Knot</td><td>Ast</td></tr>
+        <tr><td>092</td><td>Pukotina</td><td>Crack</td><td>Riss</td></tr>
+        <tr><td>093</td><td>Povijenost</td><td>Bow</td><td>Durchbiegung</td></tr>
+        <tr><td>094</td><td>Lice (gornja površina)</td><td>Face</td><td>Sichtfläche</td></tr>
+        <tr><td>095</td><td>Naličje (donja površina)</td><td>Back</td><td>Rückseite</td></tr>
+        <tr><td>096</td><td>Vlakno drveta</td><td>Wood grain</td><td>Faserrichtung</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 18: 097–102 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">18</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Delovi ploče i pozicioniranje / Board parts &amp; positioning / Plattenteile und Positionierung</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>097</td><td>Ivica</td><td>Edge</td><td>Kante</td></tr>
+        <tr><td>098</td><td>Čelo (čeona površina)</td><td>End grain</td><td>Stirnholz</td></tr>
+        <tr><td>099</td><td>Prislonik</td><td>Fence</td><td>Anschlag</td></tr>
+        <tr><td>100</td><td>Graničnik</td><td>Stop</td><td>Stopper</td></tr>
+        <tr><td>101</td><td>Vodeći žleb</td><td>Guide groove / T-track</td><td>Führungsnut</td></tr>
+        <tr><td>102</td><td>Paralelni graničnik</td><td>Parallel fence</td><td>Parallelanschlag</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 19: 103–108 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">19</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Stezni elementi / Clamps &amp; vises / Spannmittel</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>103</td><td>G-stega</td><td>G-clamp</td><td>G-Zwinge</td></tr>
+        <tr><td>104</td><td>Brza stega</td><td>Quick clamp</td><td>Schnellspanner</td></tr>
+        <tr><td>105</td><td>Ugaona stega</td><td>Corner clamp</td><td>Eckzwinge</td></tr>
+        <tr><td>106</td><td>Trakasta stega</td><td>Band clamp</td><td>Bandklemme</td></tr>
+        <tr><td>107</td><td>Škripac</td><td>Vise</td><td>Schraubstock</td></tr>
+        <tr><td>108</td><td>Izlazni oslonac</td><td>Outfeed support</td><td>Auslaufunterstützung</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 20: 109–114 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">20</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Radionica / Workshop / Werkstatt</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>109</td><td>Radni sto</td><td>Workbench</td><td>Werkbank</td></tr>
+        <tr><td>110</td><td>Odsisavanje</td><td>Dust extraction</td><td>Absaugung</td></tr>
+        <tr><td>111</td><td>Zidni nosač</td><td>Wall mount / pegboard</td><td>Wandhalterung</td></tr>
+        <tr><td>112</td><td>Polica za alat</td><td>Tool rack</td><td>Werkzeuggestell</td></tr>
+        <tr><td>113</td><td>Dovod vazduha</td><td>Air supply</td><td>Druckluftversorgung</td></tr>
+        <tr><td>114</td><td>Radioničko svetlo</td><td>Workshop light</td><td>Werkstattleuchte</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 21: 115–120 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">21</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Merenje i obeležavanje / Measuring &amp; marking / Messen und Anreißen</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>115</td><td>Kontrolna linija</td><td>Reference line</td><td>Bezugslinie</td></tr>
+        <tr><td>116</td><td>Merni sat (komparator)</td><td>Dial gauge</td><td>Messuhr</td></tr>
+        <tr><td>117</td><td>Precizni ugaonik</td><td>Precision square</td><td>Präzisionswinkel</td></tr>
+        <tr><td>118</td><td>Libela</td><td>Spirit level</td><td>Wasserwaage</td></tr>
+        <tr><td>119</td><td>Nož za obeležavanje</td><td>Marking knife</td><td>Anreißmesser</td></tr>
+        <tr><td>120</td><td>Šestar</td><td>Compass</td><td>Zirkel</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 22: 121–126 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">22</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Bezbednost / Safety / Sicherheit</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>121</td><td>Povratni udar</td><td>Kickback</td><td>Rückschlag</td></tr>
+        <tr><td>122</td><td>Zaštitne naočare</td><td>Safety glasses</td><td>Schutzbrille</td></tr>
+        <tr><td>123</td><td>Zaštita za uši</td><td>Ear protection</td><td>Gehörschutz</td></tr>
+        <tr><td>124</td><td>Respirator</td><td>Respirator / dust mask</td><td>Atemschutzmaske</td></tr>
+        <tr><td>125</td><td>Zaštitni poklopac</td><td>Guard / blade cover</td><td>Schutzabdeckung</td></tr>
+        <tr><td>126</td><td>Izvuci utikač</td><td>Unplug / disconnect power</td><td>Stecker ziehen</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 23: 127–132 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">23</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Napredni elementi / Advanced features / Fortgeschrittene Elemente</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>127</td><td>Žleb lastin rep</td><td>Dovetail slot</td><td>Schwalbenschwanznut</td></tr>
+        <tr><td>128</td><td>Upuštanje</td><td>Countersink</td><td>Einsenken</td></tr>
+        <tr><td>129</td><td>Zakošenje</td><td>Chamfer</td><td>Fase</td></tr>
+        <tr><td>130</td><td>Zaobljenje</td><td>Roundover</td><td>Verrundung</td></tr>
+        <tr><td>131</td><td>Žleb</td><td>Groove</td><td>Nut</td></tr>
+        <tr><td>132</td><td>Falc</td><td>Rabbet</td><td>Falz</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 24: 133–138 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">24</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Profili i detalji / Profiles &amp; details / Profile und Details</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>133</td><td>Profil</td><td>Profile</td><td>Profil</td></tr>
+        <tr><td>134</td><td>Prepust</td><td>Overhang</td><td>Überstand</td></tr>
+        <tr><td>135</td><td>Zazor</td><td>Gap</td><td>Spalt</td></tr>
+        <tr><td>136</td><td>Fuga</td><td>Seam</td><td>Fuge</td></tr>
+        <tr><td>137</td><td>Zračnost</td><td>Clearance</td><td>Spielraum</td></tr>
+        <tr><td>138</td><td>Krivolinijski rez</td><td>Curved cut</td><td>Kurveneinschnitt</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 25: 139–144 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">25</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Pojmovi iz crteža / Drawing terms / Zeichnungsbegriffe</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>139</td><td>Plan krojenja</td><td>Cut list</td><td>Zuschnittliste</td></tr>
+        <tr><td>140</td><td>Crtež sa merama</td><td>Dimensional drawing</td><td>Maßzeichnung</td></tr>
+        <tr><td>141</td><td>Razmera 1:1</td><td>Full-scale template</td><td>Maßstab 1:1</td></tr>
+        <tr><td>142</td><td>Pogled odozgo</td><td>Top view</td><td>Draufsicht</td></tr>
+        <tr><td>143</td><td>Bočni pogled</td><td>Side view</td><td>Seitenansicht</td></tr>
+        <tr><td>144</td><td>Prednji pogled</td><td>Front view</td><td>Vorderansicht</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- Page 26: 145–150 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">26</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Montaža i završetak / Assembly &amp; final / Montage und Abschluss</div>
+    <table class="dict-table">
+      <thead><tr><th>#</th><th>Srpski</th><th>English</th><th>Deutsch</th></tr></thead>
+      <tbody>
+        <tr><td>145</td><td>Probna montaža</td><td>Pre-assembly</td><td>Vormontage</td></tr>
+        <tr><td>146</td><td>Poravnati</td><td>To align</td><td>Ausrichten</td></tr>
+        <tr><td>147</td><td>Zategnuti</td><td>To tighten</td><td>Festziehen</td></tr>
+        <tr><td>148</td><td>Ramovska konstrukcija</td><td>Frame construction</td><td>Rahmenbau</td></tr>
+        <tr><td>149</td><td>Vodootporni lepak</td><td>Waterproof glue</td><td>Wasserdichter Leim</td></tr>
+        <tr><td>150</td><td>Providni šablon</td><td>Clear template</td><td>Transparente Schablone</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+<!-- ============ CLOSING PAGE ============ -->
+<div class="page" style="page-break-after:avoid;">
+  <div class="page-header">
+    <span class="page-header-title">Stolarski rečnik · 150 pojmova SR/EN/DE</span>
+    <span class="page-header-num">27</span>
+  </div>
+  <div class="page-content closing">
+    <div class="closing-check">✓</div>
+    <div class="closing-title">Imaš pregled — sada gradi.</div>
+    <p class="closing-p">Ovaj rečnik je tvoj prevodilac u radionici. Kada naiđeš na engleski ili nemački termin u uputstvu ili internet prodavnici, odgovor sada imaš odmah.</p>
+    <p class="closing-p">Planovi iz Majstor Naprava su spremni. Dovoljno je da otvoriš, izabereš napravu i počneš.</p>
+    <div class="closing-brand">Majstor Naprava · 80 Planova za Radioničke Naprave</div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Stolarski rečnik · 150 pojmova SR/EN/DE</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Radionica pod kontrolom — 30 šablona za planiranje</title>
+<style>
+
+@page { size: 210mm 297mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #F4EFE4; color: #16191C; font-size: 11pt; }
+
+.cover { page-break-after: always; background: #14181C; width: 210mm; height: 297mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 30mm 25mm; }
+.cover-brand { font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: #FFC21A; margin-bottom: 32pt; font-family: 'Courier New', monospace; }
+.cover-border { border: 2px solid #FFC21A; padding: 24pt 32pt; width: 100%; }
+.cover-num { font-size: 72pt; font-weight: 900; color: #FFC21A; line-height: 1; margin: 0 0 4pt; }
+.cover-title { font-size: 22pt; font-weight: 900; color: #fff; letter-spacing: .04em; text-transform: uppercase; line-height: 1.1; margin: 0 0 12pt; }
+.cover-sub { font-size: 12pt; color: #A8B2BA; font-style: italic; margin: 0 0 20pt; }
+.cover-divider { width: 60pt; height: 2px; background: #FFC21A; margin: 20pt auto; }
+.cover-desc { font-size: 10pt; color: #A8B2BA; line-height: 1.6; }
+
+.page { page-break-after: always; width: 210mm; min-height: 297mm; padding: 0; display: flex; flex-direction: column; }
+.page-last { page-break-after: avoid; }
+.page-header { background: #14181C; color: #FFC21A; padding: 8pt 14pt; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+.page-header-title { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; font-family: 'Courier New', monospace; }
+.page-header-num { font-size: 8pt; font-family: 'Courier New', monospace; }
+.page-content { padding: 14pt 16pt; flex: 1; }
+.page-footer { text-align: center; font-size: 7.5pt; color: #7A838A; padding: 6pt 14pt 10pt; font-family: 'Courier New', monospace; border-top: 1px solid #E1D9C8; }
+
+h1 { font-size: 16pt; font-weight: 900; color: #14181C; margin: 0 0 12pt; }
+h2 { font-size: 13pt; font-weight: 700; color: #14181C; margin: 14pt 0 8pt; border-left: 4px solid #FFC21A; padding-left: 8pt; }
+p { font-size: 10.5pt; line-height: 1.65; color: #333A42; margin: 0 0 8pt; }
+ul { margin: 0 0 10pt 0; padding-left: 18pt; }
+ul li { font-size: 10.5pt; line-height: 1.6; color: #333A42; margin-bottom: 4pt; }
+
+/* Template card */
+.tpl-card { background: #fff; border: 1px solid #E1D9C8; border-radius: 6pt; padding: 10pt 12pt; margin: 6pt 0; display: flex; align-items: flex-start; gap: 8pt; }
+.tpl-num { font-size: 10pt; font-weight: 700; color: #FFC21A; min-width: 22pt; font-family: 'Courier New', monospace; padding-top: 1pt; }
+.tpl-body { flex: 1; }
+.tpl-name { font-size: 11pt; font-weight: 700; color: #14181C; margin: 0 0 2pt; }
+.tpl-desc { font-size: 9.5pt; color: #4A5259; margin: 0; line-height: 1.5; }
+
+/* Actual template (printable) */
+.template-page { background: #fff; }
+.tpl-header { background: #14181C; padding: 10pt 14pt; display: flex; justify-content: space-between; align-items: center; }
+.tpl-header-title { color: #FFC21A; font-size: 11pt; font-weight: 700; }
+.tpl-header-brand { color: #7A838A; font-size: 8pt; font-family: 'Courier New', monospace; }
+.tpl-body-content { padding: 14pt; }
+.field-label { font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #7A838A; margin: 10pt 0 3pt; font-family: 'Courier New', monospace; }
+.field-line { border-bottom: 1.5px solid #C8BFAE; margin: 0 0 2pt; height: 20pt; }
+.field-box { border: 1.5px solid #C8BFAE; border-radius: 4pt; padding: 6pt 8pt; min-height: 50pt; margin: 0 0 6pt; font-size: 9pt; color: #aaa; font-style: italic; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8pt; }
+.checkbox-row { display: flex; align-items: center; gap: 6pt; padding: 5pt 0; border-bottom: 1px solid #E1D9C8; font-size: 10pt; color: #333A42; }
+.checkbox-box { width: 14pt; height: 14pt; border: 1.5px solid #C8BFAE; border-radius: 2pt; flex-shrink: 0; }
+.cut-row { display: grid; grid-template-columns: 3fr 1fr 1fr 1fr 1fr; gap: 0; }
+.cut-row div { border: 1px solid #C8BFAE; padding: 5pt 6pt; font-size: 9pt; }
+.cut-row .head { background: #1B2126; color: #FFC21A; font-weight: 700; font-size: 8pt; letter-spacing:.08em; }
+.cut-row .empty { min-height: 20pt; color: #ccc; font-style: italic; font-size: 8pt; }
+
+.info-box { background: #fff; border: 1px solid #E1D9C8; border-left: 4px solid #FFC21A; border-radius: 6pt; padding: 10pt 14pt; margin: 10pt 0; }
+.info-box-title { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #FFC21A; margin: 0 0 5pt; font-family: 'Courier New', monospace; }
+.info-box p { margin: 0; font-size: 10pt; }
+
+.closing { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 50pt 30pt; flex: 1; }
+.closing-check { font-size: 48pt; margin-bottom: 16pt; }
+.closing-title { font-size: 20pt; font-weight: 900; color: #14181C; margin: 0 0 16pt; }
+.closing-p { font-size: 11pt; color: #4A5259; line-height: 1.65; max-width: 320pt; margin: 0 auto 10pt; }
+.closing-brand { margin-top: 28pt; font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: #FFC21A; font-family: 'Courier New', monospace; }
+
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-brand">Majstor Naprava · Organizacija radionice</div>
+  <div class="cover-border">
+    <div class="cover-num">30</div>
+    <div class="cover-title">Šablona za<br>planiranje radionice</div>
+    <div class="cover-sub">Radionica pod kontrolom</div>
+    <div class="cover-divider"></div>
+    <div class="cover-desc">Liste krojenja, planovi projekata, spiskovi za kupovinu,<br>evidencije naprava i bezbednosni čeklisti.</div>
+  </div>
+</div>
+
+<!-- PAGE 1: UVOD + PREGLED -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Radionica pod kontrolom · 30 šablona</span><span class="page-header-num">1</span></div>
+  <div class="page-content">
+    <h1>Pregled šablona</h1>
+    <p>Svaki šablon je pripremljen za štampu u formatu A4. Šabloni su podeljeni u 5 kategorija:</p>
+    <h2>A — Liste krojenja (šabloni 1–6)</h2>
+    <div class="tpl-card"><span class="tpl-num">A1</span><div class="tpl-body"><div class="tpl-name">Lista krojenja — standardna</div><div class="tpl-desc">Tabela delova sa dužinom, širinom, debljinom, materijalom i brojem komada.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">A2</span><div class="tpl-body"><div class="tpl-name">Lista krojenja — ploče</div><div class="tpl-desc">Optimizacija krojenja pločastih materijala (šperploča, MDF) za minimalan otpad.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">A3</span><div class="tpl-body"><div class="tpl-name">Lista krojenja — masivno drvo</div><div class="tpl-desc">Za tradicionalne stolarske radove sa masivom raznih vrsta.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">A4</span><div class="tpl-body"><div class="tpl-name">Lista krojenja — brza (1 strana)</div><div class="tpl-desc">Pojednostavljena verzija za manje projekte do 10 delova.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">A5</span><div class="tpl-body"><div class="tpl-name">Lista krojenja — naprave</div><div class="tpl-desc">Specijalizovana za delove naprava (jigs) sa kolonom za toleranciju.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">A6</span><div class="tpl-body"><div class="tpl-name">Pregled zaliha drveta</div><div class="tpl-desc">Evidencioni karton za zalihe drveta u radionici — vrsta, dimenzija, stanje.</div></div></div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Radionica pod kontrolom · 30 šablona</div>
+</div>
+
+<!-- PAGE 2: PREGLED B–E -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Radionica pod kontrolom · 30 šablona</span><span class="page-header-num">2</span></div>
+  <div class="page-content">
+    <h2>B — Planiranje projekata (šabloni 7–13)</h2>
+    <div class="tpl-card"><span class="tpl-num">B1</span><div class="tpl-body"><div class="tpl-name">Pregled projekta (1 strana)</div><div class="tpl-desc">Naziv, opis, mere, materijal, naprave, rok i beleške.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">B2</span><div class="tpl-body"><div class="tpl-name">Radni postupak — korak po korak</div><div class="tpl-desc">Numerisan postupak sa kućicama za štikliranje za svaki korak.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">B3</span><div class="tpl-body"><div class="tpl-name">Spisak materijala za kupovinu</div><div class="tpl-desc">Šta kupiti, gde, koliko, cena i napomena.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">B4</span><div class="tpl-body"><div class="tpl-name">Kalkulacija troškova projekta</div><div class="tpl-desc">Materijal, alat, spojni elementi, završna obrada — ukupno.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">B5</span><div class="tpl-body"><div class="tpl-name">Vremenski plan projekta</div><div class="tpl-desc">Faze projekta sa procenjenim i stvarnim vremenom.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">B6</span><div class="tpl-body"><div class="tpl-name">Dnevnik projekta</div><div class="tpl-desc">Šta sam radio, šta sam naučio, šta ću sledeći put uraditi drugačije.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">B7</span><div class="tpl-body"><div class="tpl-name">Plan više projekata istovremeno</div><div class="tpl-desc">Pregled 3–5 projekata sa njihovim statusom i prioritetom.</div></div></div>
+    <h2>C — Naprave i alat (8–10)</h2>
+    <div class="tpl-card"><span class="tpl-num">C1</span><div class="tpl-body"><div class="tpl-name">Kartica naprave (Jig card)</div><div class="tpl-desc">Naziv, fotografija, kada koristiti, podešavanje, materijal, stanje.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">C2</span><div class="tpl-body"><div class="tpl-name">Inventar alata</div><div class="tpl-desc">Šta imam, stanje, datum servisa, gde se nalazi.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">C3</span><div class="tpl-body"><div class="tpl-name">Plan održavanja alata</div><div class="tpl-desc">Kada brusiti, oštriti, podmazati ili zameniti deo.</div></div></div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Radionica pod kontrolom · 30 šablona</div>
+</div>
+
+<!-- PAGE 3: PREGLED D–E + UPUTSTVA -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Radionica pod kontrolom · 30 šablona</span><span class="page-header-num">3</span></div>
+  <div class="page-content">
+    <h2>D — Bezbednost (šabloni 21–25)</h2>
+    <div class="tpl-card"><span class="tpl-num">D1</span><div class="tpl-body"><div class="tpl-name">Bezbednosni čeklist pre rada</div><div class="tpl-desc">Šta proveriti pre pokretanja mašina — ZČSOP (Zaštitna oprema, Čistoća, Stege, Oštra mesta, Provetravanje).</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">D2</span><div class="tpl-body"><div class="tpl-name">Čeklist posle rada</div><div class="tpl-desc">Isključiti, očistiti, odložiti, proveriti.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">D3</span><div class="tpl-body"><div class="tpl-name">Zapis o incidentu</div><div class="tpl-desc">Šta se dogodilo, zašto, kako sprečiti ponavljanje.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">D4</span><div class="tpl-body"><div class="tpl-name">Uputstvo za goste u radionici</div><div class="tpl-desc">Pravila za posetioce — skraćena verzija za kačenje na zid.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">D5</span><div class="tpl-body"><div class="tpl-name">Plan za hitne slučajeve (Emergency card)</div><div class="tpl-desc">Kako postupiti pri povredi, gde je apoteka prve pomoći, brojevi za hitne slučajeve.</div></div></div>
+    <h2>E — Obrasci za skice i sketches (šabloni 26–30)</h2>
+    <div class="tpl-card"><span class="tpl-num">E1</span><div class="tpl-body"><div class="tpl-name">Milimetarski papir A4 (mreža 5 mm)</div><div class="tpl-desc">Za crtanje planova u razmeri.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">E2</span><div class="tpl-body"><div class="tpl-name">Ortogonalni blok za skice (tri pogleda)</div><div class="tpl-desc">Prednji pogled, bočni pogled, pogled odozgo na jednoj strani.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">E3</span><div class="tpl-body"><div class="tpl-name">Izometrijski papir</div><div class="tpl-desc">Za 3D skice u izometrijskom pogledu od 30°.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">E4</span><div class="tpl-body"><div class="tpl-name">Natpisno polje za crtež</div><div class="tpl-desc">Standard za tehničke crteže — naziv, datum, razmera, verzija.</div></div></div>
+    <div class="tpl-card"><span class="tpl-num">E5</span><div class="tpl-body"><div class="tpl-name">Slobodan blok sa linijama</div><div class="tpl-desc">Čist linijski papir sa logotipom Majstor Naprava za beleške.</div></div></div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Radionica pod kontrolom · 30 šablona</div>
+</div>
+
+<!-- PAGE 4: ŠABLON A1 — LISTA KROJENJA -->
+<div class="page template-page">
+  <div class="tpl-header">
+    <span class="tpl-header-title">A1 — Lista krojenja</span>
+    <span class="tpl-header-brand">Majstor Naprava · Radionica pod kontrolom</span>
+  </div>
+  <div class="tpl-body-content">
+    <div class="two-col">
+      <div>
+        <div class="field-label">Naziv projekta</div>
+        <div class="field-line"></div>
+      </div>
+      <div>
+        <div class="field-label">Datum</div>
+        <div class="field-line"></div>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top:4pt;">
+      <div>
+        <div class="field-label">Materijal (osnovni)</div>
+        <div class="field-line"></div>
+      </div>
+      <div>
+        <div class="field-label">Verzija crteža</div>
+        <div class="field-line"></div>
+      </div>
+    </div>
+    <div style="margin-top:12pt;">
+      <div class="cut-row">
+        <div class="head">Naziv dela</div>
+        <div class="head">D (mm)</div>
+        <div class="head">Š (mm)</div>
+        <div class="head">Deb. (mm)</div>
+        <div class="head">Kom</div>
+      </div>
+      <div class="cut-row"><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div></div>
+      <div class="cut-row"><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div></div>
+      <div class="cut-row"><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div></div>
+      <div class="cut-row"><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div></div>
+      <div class="cut-row"><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div></div>
+      <div class="cut-row"><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div></div>
+      <div class="cut-row"><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div></div>
+      <div class="cut-row"><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div></div>
+      <div class="cut-row"><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div></div>
+      <div class="cut-row"><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div></div>
+      <div class="cut-row"><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div></div>
+      <div class="cut-row"><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div><div class="empty"> </div></div>
+    </div>
+    <div class="field-label" style="margin-top:10pt;">Beleške</div>
+    <div class="field-box" style="min-height:40pt;"> </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Radionica pod kontrolom · Šablon A1</div>
+</div>
+
+<!-- PAGE 5: ŠABLON B1 — PROJEKAT + B2 POSTUPAK -->
+<div class="page template-page">
+  <div class="tpl-header">
+    <span class="tpl-header-title">B1 — Pregled projekta</span>
+    <span class="tpl-header-brand">Majstor Naprava · Radionica pod kontrolom</span>
+  </div>
+  <div class="tpl-body-content">
+    <div class="two-col">
+      <div>
+        <div class="field-label">Naziv projekta</div>
+        <div class="field-line"></div>
+        <div class="field-label" style="margin-top:8pt;">Rok završetka</div>
+        <div class="field-line"></div>
+        <div class="field-label" style="margin-top:8pt;">Mere (D × Š × V)</div>
+        <div class="field-line"></div>
+      </div>
+      <div>
+        <div class="field-label">Materijal</div>
+        <div class="field-line"></div>
+        <div class="field-label" style="margin-top:8pt;">Završna obrada</div>
+        <div class="field-line"></div>
+        <div class="field-label" style="margin-top:8pt;">Potrebne naprave</div>
+        <div class="field-line"></div>
+      </div>
+    </div>
+    <div class="field-label" style="margin-top:10pt;">Opis i cilj projekta</div>
+    <div class="field-box" style="min-height:45pt;"> </div>
+    <div class="field-label">Koraci i postupak (kućice za štikliranje)</div>
+    <div class="checkbox-row"><div class="checkbox-box"></div><div class="field-line" style="flex:1;border-bottom:1px solid #ccc;margin:0;height:auto;padding:2pt 0;"> </div></div>
+    <div class="checkbox-row"><div class="checkbox-box"></div><div class="field-line" style="flex:1;border-bottom:1px solid #ccc;margin:0;height:auto;padding:2pt 0;"> </div></div>
+    <div class="checkbox-row"><div class="checkbox-box"></div><div class="field-line" style="flex:1;border-bottom:1px solid #ccc;margin:0;height:auto;padding:2pt 0;"> </div></div>
+    <div class="checkbox-row"><div class="checkbox-box"></div><div class="field-line" style="flex:1;border-bottom:1px solid #ccc;margin:0;height:auto;padding:2pt 0;"> </div></div>
+    <div class="checkbox-row"><div class="checkbox-box"></div><div class="field-line" style="flex:1;border-bottom:1px solid #ccc;margin:0;height:auto;padding:2pt 0;"> </div></div>
+    <div class="checkbox-row"><div class="checkbox-box"></div><div class="field-line" style="flex:1;border-bottom:1px solid #ccc;margin:0;height:auto;padding:2pt 0;"> </div></div>
+    <div class="field-label" style="margin-top:8pt;">Šta ću sledeći put uraditi drugačije</div>
+    <div class="field-box" style="min-height:30pt;"> </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Radionica pod kontrolom · Šablon B1</div>
+</div>
+
+<!-- PAGE 6: ŠABLON D1 — BEZBEDNOSNI ČEKLIST -->
+<div class="page template-page">
+  <div class="tpl-header">
+    <span class="tpl-header-title">D1 — Bezbednosni čeklist pre rada</span>
+    <span class="tpl-header-brand">Majstor Naprava · Radionica pod kontrolom</span>
+  </div>
+  <div class="tpl-body-content">
+    <p style="font-size:9.5pt;color:#7A838A;margin:0 0 10pt;">Proveri svaku stavku pre pokretanja mašina. Štikliraj svaku ispunjenu stavku.</p>
+    <h2 style="font-size:11pt;margin:8pt 0 6pt;">Lična zaštita</h2>
+    <div class="checkbox-row"><div class="checkbox-box"></div>Zaštitne naočare ili štitnik za lice stavljeni</div>
+    <div class="checkbox-row"><div class="checkbox-box"></div>Zaštita za uši spremna (mašine preko 85 dB)</div>
+    <div class="checkbox-row"><div class="checkbox-box"></div>Odgovarajuća odeća — bez širokih rukava, bez nakita</div>
+    <div class="checkbox-row"><div class="checkbox-box"></div>Respirator protiv prašine za brušenje i glodanje</div>
+    <h2 style="font-size:11pt;margin:10pt 0 6pt;">Alat i mašine</h2>
+    <div class="checkbox-row"><div class="checkbox-box"></div>List testere ili glodalo bez oštećenja</div>
+    <div class="checkbox-row"><div class="checkbox-box"></div>Svi poklopci i zaštitni elementi su na mestu</div>
+    <div class="checkbox-row"><div class="checkbox-box"></div>Stege i učvršćivanje u redu — drvo se neće pomerati</div>
+    <div class="checkbox-row"><div class="checkbox-box"></div>Alat podešen na pravu dubinu/ugao/broj obrtaja</div>
+    <h2 style="font-size:11pt;margin:10pt 0 6pt;">Radionica</h2>
+    <div class="checkbox-row"><div class="checkbox-box"></div>Pod čist — bez piljevine i odrezaka na kojima se može okliznuti</div>
+    <div class="checkbox-row"><div class="checkbox-box"></div>Odsisavanje uključeno ili ventilacija otvorena</div>
+    <div class="checkbox-row"><div class="checkbox-box"></div>Prekidač u dometu — znam kako brzo zaustaviti mašinu</div>
+    <div class="checkbox-row"><div class="checkbox-box"></div>Apoteka prve pomoći dostupna — znam gde je</div>
+    <h2 style="font-size:11pt;margin:10pt 0 6pt;">Materijal</h2>
+    <div class="checkbox-row"><div class="checkbox-box"></div>Drvo bez eksera, zavrtnjeva ili kore</div>
+    <div class="checkbox-row"><div class="checkbox-box"></div>Pravilno obeležene linije reza</div>
+    <div class="checkbox-row"><div class="checkbox-box"></div>Komadi stabilno oslonjeni tokom celog reza</div>
+    <div style="margin-top:12pt; border-top: 2px solid #FFC21A; padding-top:8pt; display:flex; justify-content:space-between;">
+      <div><div class="field-label">Datum</div><div class="field-line" style="width:80pt;"></div></div>
+      <div><div class="field-label">Potpis</div><div class="field-line" style="width:120pt;"></div></div>
+    </div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Radionica pod kontrolom · Šablon D1</div>
+</div>
+
+<!-- PAGE 7: ŠABLON E1 — MILIMETARSKI PAPIR -->
+<div class="page template-page">
+  <div class="tpl-header">
+    <span class="tpl-header-title">E1 — Milimetarski papir (mreža 5 mm)</span>
+    <span class="tpl-header-brand">Majstor Naprava · Radionica pod kontrolom</span>
+  </div>
+  <div style="padding:8pt 10pt; flex:1;">
+    <!-- 5mm grid SVG -->
+    <svg width="100%" viewBox="0 0 760 1000" xmlns="http://www.w3.org/2000/svg">
+      <!-- Minor grid 5mm = ~14.17px at 72dpi, simplified to 15px -->
+      <defs>
+        <pattern id="minor" x="0" y="0" width="19" height="19" patternUnits="userSpaceOnUse">
+          <path d="M 19 0 L 0 0 0 19" fill="none" stroke="#E1D9C8" stroke-width="0.5"/>
+        </pattern>
+        <pattern id="major" x="0" y="0" width="95" height="95" patternUnits="userSpaceOnUse">
+          <rect width="95" height="95" fill="url(#minor)"/>
+          <path d="M 95 0 L 0 0 0 95" fill="none" stroke="#C8BFAE" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="760" height="1000" fill="url(#major)"/>
+      <rect width="760" height="1000" fill="none" stroke="#C8BFAE" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="page-footer">Majstor Naprava · Radionica pod kontrolom · Šablon E1</div>
+</div>
+
+<!-- PAGE 8: ZAVRŠETAK -->
+<div class="page page-last">
+  <div class="page-header"><span class="page-header-title">Radionica pod kontrolom · 30 šablona</span><span class="page-header-num">8</span></div>
+  <div class="page-content closing">
+    <div class="closing-check">📋</div>
+    <div class="closing-title">Radionica pod kontrolom.</div>
+    <p class="closing-p">Svih 30 šablona je spremno za štampu. Odštampaj, plastificiraj ili uloži u blok sa kolutovima — i svaki projekat će od početka biti organizovan.</p>
+    <p class="closing-p">Planovi naprava iz Majstor Naprava savršeno se uklapaju sa listama krojenja A1–A5. Dovoljno je da upišeš mere iz crteža i kreneš da seceš.</p>
+    <div class="info-box" style="text-align:left; margin:16pt 0; max-width:380pt;">
+      <div class="info-box-title">Savet — plastificiraj bezbednosne čeklistove</div>
+      <p>Šabloni D1 i D2 (bezbednosni čeklisti) najbolje su plastificirani i pričvršćeni na zid radionice. Tada ih svaki dan dovoljno odštikliraš i obrišeš — bez štampanja, uvek čitljivi.</p>
+    </div>
+    <div class="closing-brand">Majstor Naprava · 80 Planova za Radioničke Naprave</div>
+  </div>
+  <div class="page-footer">Majstor Naprava · Radionica pod kontrolom · 30 šablona</div>
+</div>
+
+</body>
+</html>
