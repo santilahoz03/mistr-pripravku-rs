@@ -185,7 +185,7 @@ a.back-link:hover{text-decoration:underline}
           <input type="number" id="an-angle" placeholder="45" value="45" min="1" max="89">
         </div>
       </div>
-      <div class="tip">Proračun dužine hipotenuze pri rezu pod datim uglom (dužina materijala kod kosih rezova i sanki za kose rezove).</div>
+      <div class="tip">Proračun dužine hipotenuze pri rezu pod datim uglom (dužina materijala kod kosih rezova i saonica za kose rezove).</div>
       <button class="btn-calc" onclick="calcAngle()">Izračunaj</button>
     </div>
     <div class="result" id="res-naklon">
@@ -330,7 +330,7 @@ function calcCount() {
   const count2 = cols2 * rows2;
 
   const best = Math.max(count1, count2);
-  const bestOrient = count1 >= count2 ? 'prav' : 'okrenut (90°)';
+  const bestOrient = count1 >= count2 ? 'pravo' : 'okrenuto (90°)';
 
   const usedArea = best * pL * pW;
   const totalArea = bL * bW;
@@ -366,7 +366,7 @@ function calcAngle() {
   html += `<div class="stat-row"><span class="stat-label">Osnova (horizontalna)</span><span class="stat-value">${base.toFixed(1)} mm</span></div>`;
   html += `<div class="stat-row"><span class="stat-label">Visina (uneto)</span><span class="stat-value">${h} mm</span></div>`;
   html += `<div class="stat-row"><span class="stat-label">Ugao</span><span class="stat-value">${angle}°</span></div>`;
-  html += `<div class="tip" style="margin-top:10px">Ovaj proračun je pogodan za sanke za kose rezove i kose spojeve. Hipotenuza = dužina materijala.</div>`;
+  html += `<div class="tip" style="margin-top:10px">Ovaj proračun je pogodan za saonice za kose rezove i kose spojeve. Hipotenuza = dužina materijala.</div>`;
 
   document.getElementById('res-naklon-content').innerHTML = html;
   document.getElementById('res-naklon').classList.add('show');
